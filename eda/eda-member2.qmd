@@ -10,6 +10,8 @@ library(dplyr)
 library(tidyverse)
 library(DataExplorer)
 
+read.csv("Sleep_Efficiency.csv")
+
 ```
 
 ```{r}
