@@ -9,8 +9,9 @@ Your exploratory data analysis of the team datasets go here.
 library(dplyr)
 library(tidyverse)
 library(DataExplorer)
+getwd()
 
-read.csv("Sleep_Efficiency.csv")
+sleep <- read.csv("../data/raw/Sleep_Efficiency.csv")
 
 ```
 
@@ -20,10 +21,8 @@ plot_intro(sleep)
 colSums(is.na(sleep))
 
 # A portion of our data are missing observations
-sleep <- Sleep_Efficiency 
-
 sleep1 <- sleep |>
-    select(-ID, -Bedtime, -'Wakeup time')
+    select(-ID, -Bedtime, -'Wakeup.time')
 
 ```
 
@@ -44,12 +43,12 @@ plot_correlation(
 
 
 ```{r}
-create_report(sleep1, y = "Sleep efficiency")
+create_report(sleep1, y = "Sleep.efficiency")
 
 # Theres a lot of info here but a few insights are that caffeine and alcohol greater reduce sleep efficiency and increase awakenings
 ```
 ```{r}
-ggplot(sleep1, aes(x = `Sleep efficiency`, y = `Caffeine consumption`)) +
+ggplot(sleep1, aes(x = `Sleep.efficiency`, y = `Caffeine.consumption`)) +
   geom_point()
 ```
 
