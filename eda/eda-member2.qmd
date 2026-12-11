@@ -48,7 +48,82 @@ create_report(sleep1, y = "Sleep.efficiency")
 # Theres a lot of info here but a few insights are that caffeine and alcohol greater reduce sleep efficiency and increase awakenings
 ```
 ```{r}
-ggplot(sleep1, aes(x = `Sleep.efficiency`, y = `Caffeine.consumption`)) +
+k <- ggplot(sleep1, aes(x = `Sleep.efficiency`, y = `Caffeine.consumption`)) +
   geom_point()
+
+ggsave("Testplot.png", plot = k, dpi = 300)
 ```
+
+```{r}
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +
+  geom_point() +
+  theme_bw() +
+  geom_jitter(width = 0.15, height = 0, size = 2) +
+  labs(
+    y = "Sleep Efficiency",
+    x = "Alcohol Consumption"
+  ) +
+  geom_smooth(method = "lm", se = FALSE)
+
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Caffeine.consumption)) +
+  geom_point() +
+  theme_bw() +
+  labs(
+    y = "Sleep Efficiency",
+    x = "Caffeine Consumption"
+  ) +
+  geom_smooth(method = "lm", se = FALSE)
+
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Age)) +
+  geom_point() +
+  theme_bw() +
+   labs(
+    y = "Sleep Efficiency",
+    x = "Age"
+  ) +
+  geom_smooth(method = "lm", se = FALSE)
+
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency)) +
+  geom_point() +
+  theme_bw() +
+   labs(
+    y = "Sleep Efficiency",
+    x = "Exercise Frequency"
+  ) +
+  geom_smooth(method = "lm", se = FALSE)
+
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +
+  geom_point() +
+  theme_bw() +
+  geom_jitter(width = 0.15, height = 0, size = 2) +
+   labs(
+    y = "Sleep Efficiency",
+    x = "Exercise Frequency"
+  ) +
+  geom_smooth(method = "lm")
+```
+
+
+
+
+
+```{r}
+ggplot(sleep1, aes(x = Exercise.frequency, y = Sleep.efficiency,
+                color = Smoking.status, fill = Smoking.status)) +
+  geom_jitter(width = 0.15, height = 0, size = 2) +
+  geom_smooth(method = "lm", alpha = 0.15) +
+  scale_color_manual(values = c(No = "#2b6cb0", Yes = "#dd6b20")) +
+  scale_fill_manual(values = c(No = "#2b6cb0", Yes = "#dd6b20")) +
+  labs(
+    title = "Exercise is linked to better sleep, more so for non-smokers",
+    x = "Exercise frequency (days per week)",
+    y = "Sleep efficiency (proportion)",
+    color = "Smoker", fill = "Smoker"
+  ) +
+  theme(panel.grid.minor = element_blank(), legend.position = "bottom")
+```
+
+
+
+
 
