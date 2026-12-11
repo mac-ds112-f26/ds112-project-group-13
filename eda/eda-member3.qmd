@@ -15,7 +15,7 @@ What lifestyle and health factors are related to how much people sleep, and to w
 #| message: false
 library(tidyverse)
 
-sleep <- read_csv("Sleep_health_and_lifestyle_dataset.csv")
+sleep <- read_csv("../data/raw/Sleep_health_and_lifestyle_dataset.csv")
 ```
 
 ## First look
