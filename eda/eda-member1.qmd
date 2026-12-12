@@ -52,6 +52,7 @@ plot_correlation(sleep_plot, type = "continuous")
 ```
 > The strongest negative relationship is between stress level and quality of sleep (-0.9), meaning higher stress is closely linked to poorer sleep.
 
+
 ```{r}
 # Numeric variables across groups
 plot_boxplot(sleep_plot, by = "sleep_disorder")
