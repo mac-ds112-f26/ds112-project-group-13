@@ -9,7 +9,7 @@ library(DataExplorer)
 library(tidyverse)
 library(janitor)
 
-sleep <- read_csv("../data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
+sleep_data <- read_csv("../data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
   clean_names() |>
   mutate(
     bmi_category = case_when(
@@ -25,12 +25,12 @@ sleep <- read_csv("../data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
 
 
 
-sleep_plot <- sleep |> select(-person_id)
+sleep_plot <- sleep_data |> select(-person_id)
 ```
 ```{r}
 #Structure
-glimpse(sleep)
-introduce(sleep)
+glimpse(sleep_data)
+introduce(sleep_data)
 ```
 ```{r}
 # Categorical Variables
