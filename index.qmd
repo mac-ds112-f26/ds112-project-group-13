@@ -2,9 +2,200 @@
 title: "Report"
 ---
 
-Your report goes here.
+## Motivation
+
+Sleep is one of the few things almost everyone does every day, yet many people struggle to get enough of it or to sleep well. As college students, this felt relevant to us as it is very common to have late nights, maybe even all-nighters, and stressful weeks.
+
+We were motivated by the idea that sleep is likely not just a matter of going to bed early: it's shaped by everyday habits and conditions like stress, exercise, alcohol use, and body weight, and understanding those links could help people make small changes with real payoffs.
+
+There are a wide range of ways in which the effects of sleep can show up in our everyday lives. It can affect our health, mood, and academic performance, which is why it is important to understand how our everyday habits shape our sleep.
+
+## Research Question
+
+**How do lifestyle factors (stress, physical activity, alcohol, BMI, etc.) relate to how long and how well people sleep?**
+
+Our key goals are to:
+
+- Identify which lifestyle factors are most strongly associated with sleep duration, sleep quality, and sleep efficiency.
+- Compare how consistently each factor shows up across the datasets we examined.
+- Understand which factors appear to matter most and where the evidence is weaker.
+
+The main ideas we want to communicate are that stress is the most consistent factor, affecting both how long and how well people sleep. Sleep disorders cluster at higher BMIs. Alcohol appears to reduce sleep efficiency, while exercise appears to improve it.
+
+## Background
+
+**Terms and assumptions to know:**
+
+- Sleep duration: hours of sleep per night.
+- Sleep quality: a self-reported rating on a 1–10 scale.
+- Sleep efficiency: the proportion of time in bed actually spent asleep (values range from about 0.5 to 1.0 in our data).
+- Stress level: a self-reported rating on a 1–10 scale, where higher means more stress.
+- BMI categories: Normal, Overweight, and Obese, used to group people.
+- Sleep disorders: insomnia (difficulty falling or staying asleep) and sleep apnea (repeated breathing interruptions during sleep).
+- Alcohol consumption: 
+- Exercise frequency:
+- Smoking status: 
+
+**Assumptions and caveats** Most variables are self-reported, so they reflect people's own perceptions and may be imprecise. Many measures, such as stress, are on a relative 1–10 scale, which makes direct comparison across variables difficult. Because our analysis so far is exploratory, we describe relationships rather than claiming that any one factor causes better or worse sleep.
+
+## Data
+
+Our primary data source comes from a sleep study conducted through the University of Minnesota. It contains survey responses from 400 volunteers about their sleep and lifestyle, including how long and how well they slept, their stress level, physical activity, alcohol use, smoking status, BMI category, and any diagnosed sleep disorder.
+
+We obtained the data from Kaggle, and it is available here: <https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/data>. The original source is the University of Minnesota.
+
+The data had no missing values. The BMI category column used both "Normal" and "Normal Weight" for the same group, so we combined them into "Normal." We also standardized the column names, converted gender, occupation, BMI category, and sleep disorder to categorical variables, split blood pressure into separate systolic and diastolic columns, and removed the person ID column before plotting.
 
 ```{r}
-# a test code chunk
+#| warning: false
+#| code-fold: true
+#| code-summary: Show data cleaning code
+library(DataExplorer)
+library(tidyverse)
+library(janitor)
+library(dplyr)
+getwd()
+
+sleep_data <- read_csv("data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
+  clean_names() |>
+  mutate(
+    bmi_category = case_when(
+      bmi_category == "Normal Weight" ~ "Normal",
+      TRUE ~ bmi_category),
+    gender = factor(gender),
+    occupation = factor(occupation),
+    bmi_category = factor(bmi_category,
+                          levels = c("Normal", "Overweight", "Obese")),
+    sleep_disorder = factor(sleep_disorder)) |>
+  separate(blood_pressure, into = c("systolic", "diastolic"),
+           sep = "/", convert = TRUE)
+
+sleep2 <- read.csv("data/raw/Sleep_Efficiency.csv")
+sleep1 <- sleep2 |>
+    select(-ID, -Bedtime, -'Wakeup.time')
+
+
+
+sleep_plot <- sleep_data |> select(-person_id)
 ```
 
+
+## Data Insights
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show correlation plot code
+
+# Correlation Plot
+plot_correlation(sleep_plot, type = "continuous")
+```
+> We started by making a correlation plot to examine which variables, if any, were related. We found that the most notable relationships were between stress level and quality of sleep (a correlation on -0.9) and between quality of sleep and sleep duration (a correlation of 0.88) which intuitively makes a lot of sense. This gave us an idea of what area we wanted to explore more next: stress.
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show stress and sleep duration code
+
+# Stress and sleep duration plot
+ggplot(sleep_data, aes(x = factor(stress_level), y = sleep_duration)) +
+  geom_boxplot(fill = "lightblue") +
+  labs(x = "Stress level", y = "Sleep duration (hours)",
+       title = "People with more stress sleep less") +
+  theme_minimal()
+```
+> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show stress and sleep quality code
+
+# Stress and sleep quality plot
+sleep_plot |>
+  count(stress_level, quality_of_sleep) |>
+  ggplot(aes(x = factor(stress_level), y = factor(quality_of_sleep), fill = n)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = n), color = "black", size = 3) + 
+  scale_fill_gradient(low = "#f0f0f0", high = "#2c7fb8") +
+  labs(
+    x = "Stress Level", 
+    y = "Quality of Sleep", 
+    fill = "Count",
+    title = "Distribution of Sleep Quality by Stress Level"
+  ) +
+  theme_minimal()
+```
+
+> This plot shows how quality of sleep varies with stress level. The most important thing to notice from this plot is the general trend that as stress levels increase, participants report a lower quality of sleep. The specific number of participants that report each combination is less relevant. This confirms what we already suspected. As we saw in the correlation plot, and confirmed in the previous boxplot, stress and sleep quality have a strong negative relationship. Because we also observed a relationship between sleep quality and duration in the correlation plot, this plot brings it all together and shows how sleep quality and stress level are also negatively related.
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show BMI and sleep disorders code
+
+# BMI and sleep disorders plot
+
+#get code from Beckett
+```
+
+> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show stress and sleep disorders code
+
+# Stress and sleep disorders plot
+
+#get code from Beckett
+```
+
+> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show sleep efficiency and alcohol code
+
+# Sleep efficiency and alcohol plot
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +
+  geom_point() +
+  theme_bw() +
+  geom_jitter(width = 0.15, height = 0, size = 2) +
+  labs(
+    y = "Sleep Efficiency",
+    x = "Alcohol Consumption"
+  ) +
+  geom_smooth(method = "lm", se = FALSE)
+```
+> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+
+```{r}
+#| warning: false
+#| code-fold: true
+#| code-summary: Show sleep efficiency, exercise, and smoking code
+
+# Sleep efficiency, exercise, and smoking plot
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +
+  geom_point() +
+  theme_bw() +
+  geom_jitter(width = 0.15, height = 0, size = 2) +
+   labs(
+    y = "Sleep Efficiency",
+    x = "Exercise Frequency"
+  ) +
+  geom_smooth(method = "lm")
+```
+> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+
+
+## Conclusions / Big Picture
+
+Across our analyses, stress was the most consistent factor in how people sleep: higher stress went along with shorter sleep (about two fewer hours between the lowest and highest stress groups) and with lower sleep quality (a correlation of about -0.9). Sleep disorders clustered at higher BMIs, and stress barely differed between disorder groups, so these appear to work through different routes. Alcohol was associated with lower sleep efficiency, and exercise with higher sleep efficiency. Together, this suggests that sleep is shaped by several everyday factors at once, with stress management the most promising place to start.
+
+## Limitations and Future Work
+
+**Limitations** Most variables are self-reported and use relative 1-10 scales, which makes them imprecise and hard to compare. Participants were volunteers, so they may not represent the wider population. We also looked at only one or two variables at a time, without accounting for other factors.
+
+**Future Work** A regression model including stress, exercise, alcohol, BMI, and smoking together would show which factors still matter once the others are controlled for. Objective data, such as from wearable sleep trackers, and a larger, more diverse sample would also strengthen the findings.
