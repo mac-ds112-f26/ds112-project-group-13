@@ -32,9 +32,9 @@ The main ideas we want to communicate are that stress is the most consistent fac
 - Stress level: a self-reported rating on a 1–10 scale, where higher means more stress.
 - BMI categories: Normal, Overweight, and Obese, used to group people.
 - Sleep disorders: insomnia (difficulty falling or staying asleep) and sleep apnea (repeated breathing interruptions during sleep).
-- Alcohol consumption: 
-- Exercise frequency:
-- Smoking status: 
+- Alcohol consumption: The number of drinks consumed in the 24 ours prior to bedtime.
+- Exercise frequency: The number of times the test subject exercises each week
+- Smoking status: Whether or not the test subject smokes
 
 **Assumptions and caveats** Most variables are self-reported, so they reflect people's own perceptions and may be imprecise. Many measures, such as stress, are on a relative 1–10 scale, which makes direct comparison across variables difficult. Because our analysis so far is exploratory, we describe relationships rather than claiming that any one factor causes better or worse sleep.
 
@@ -45,6 +45,8 @@ Our primary data source comes from a sleep study conducted through the Universit
 We obtained the data from Kaggle, and it is available here: <https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/data>. The original source is the University of Minnesota.
 
 The data had no missing values. The BMI category column used both "Normal" and "Normal Weight" for the same group, so we combined them into "Normal." We also standardized the column names, converted gender, occupation, BMI category, and sleep disorder to categorical variables, split blood pressure into separate systolic and diastolic columns, and removed the person ID column before plotting.
+
+Our secondary data source comes from the ENSIAS, which is a public engineering school in Rabat, Morocco focused on computer science and information systems. They conducted a sleep study on 452 participants.
 
 ```{r}
 #| warning: false
