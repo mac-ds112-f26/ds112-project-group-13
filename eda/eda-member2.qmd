@@ -11,7 +11,7 @@ library(tidyverse)
 library(DataExplorer)
 getwd()
 
-sleep <- read.csv("../data/raw/Sleep_Efficiency.csv")
+sleep2 <- read.csv("../data/raw/Sleep_Efficiency.csv")
 
 ```
 
@@ -21,7 +21,7 @@ plot_intro(sleep)
 colSums(is.na(sleep))
 
 # A portion of our data are missing observations
-sleep1 <- sleep |>
+sleep1 <- sleep2 |>
     select(-ID, -Bedtime, -'Wakeup.time')
 
 ```
