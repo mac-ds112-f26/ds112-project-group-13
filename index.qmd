@@ -75,6 +75,8 @@ sleep_data <- read_csv("data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
 sleep2 <- read.csv("data/raw/Sleep_Efficiency.csv")
 sleep1 <- sleep2 |>
     select(-ID, -Bedtime, -'Wakeup.time')
+sleep1 <- sleep1 |>
+  rename(`Smoking Status` = Smoking.status)
 
 
 
@@ -162,16 +164,17 @@ sleep_plot |>
 
 # Sleep efficiency and alcohol plot
 ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +
-  geom_point() +
-  theme_bw() +
-  geom_jitter(width = 0.15, height = 0, size = 2) +
+  geom_jitter(width = 0.15, height = 0, size = 2, alpha = 0.4) +  
+  geom_smooth(method = "lm", se = FALSE) +
+  theme_minimal() +
+  theme(panel.grid.minor = element_blank()) +
   labs(
     y = "Sleep Efficiency",
-    x = "Alcohol Consumption"
-  ) +
-  geom_smooth(method = "lm", se = FALSE)
+    x = "Alcohol Consumption",
+    title = "Alcohol Consumption Decreases Sleep Efficiency"
+  ) 
 ```
-> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+> The primary relationship that we see in this plot is that subjects who consumed alcohol in the 24 hours prior to sleeping experienced worse sleep efficiency the more they drank. We can see a big cluster of subjects who consumed no alcohol and have a sleep efficiency of at least 80% with sleep efficiency steadily decreasing to about 65%. This plot shows how one common lifestyle factor affects our sleep and thus health.
 
 ```{r}
 #| warning: false
@@ -179,17 +182,19 @@ ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +
 #| code-summary: Show sleep efficiency, exercise, and smoking code
 
 # Sleep efficiency, exercise, and smoking plot
-ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +
-  geom_point() +
-  theme_bw() +
-  geom_jitter(width = 0.15, height = 0, size = 2) +
-   labs(
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = `Smoking Status`, fill = `Smoking Status`)) +
+  geom_jitter(width = 0.15, height = 0, size = 2, alpha = .5) +
+  geom_smooth(method = "lm") +
+  theme_minimal() +
+  theme(panel.grid.minor = element_blank()) +
+  labs(
     y = "Sleep Efficiency",
-    x = "Exercise Frequency"
-  ) +
-  geom_smooth(method = "lm")
+    x = "Exercise Frequency",
+    title = "Exercise Increases Sleep Efficiency",
+  ) 
 ```
-> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+```
+> This visualization shows how exercise frequency affects sleep efficiency for smokers and non smokers. A couple important takeaways are that the more you exercise the better you will sleep and that non smokers recieve much higher sleep effiency scores than smokers. Smokers who exercise relatively frequently can still have very poor sleep efficiency while non smokers with similar amounts of exercise are guaranteed better sleep. This plot examines two more common lifestyle that affect sleep. 
 
 
 ## Conclusions / Big Picture
