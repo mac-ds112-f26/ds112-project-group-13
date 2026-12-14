@@ -35,7 +35,13 @@ in `.Rproj`. This opens the project in RStudio.
 
 ## Expected Output
 
-Rendering the report leads you to our project website. It documents our full data story, including the data cleaning code 
+Rendering the report leads you to our project website. See the screenshot below of what this should look like.
+
+**Website:**
+ 
+![Website](./figures/website.png)
+
+Our website documents our full data story, including the data cleaning code 
 (collapsed by default) and the following main figures.
 
 **Correlation plot:**
