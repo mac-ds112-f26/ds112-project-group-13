@@ -13,6 +13,7 @@ getwd()
 
 sleep2 <- read.csv("../data/raw/Sleep_Efficiency.csv")
 
+
 ```
 
 ```{r}
@@ -23,6 +24,9 @@ colSums(is.na(sleep))
 # A portion of our data are missing observations
 sleep1 <- sleep2 |>
     select(-ID, -Bedtime, -'Wakeup.time')
+
+sleep1 <- sleep1 |>
+  rename(`Smoking Status` = Smoking.status)
 
 ```
 
@@ -92,7 +96,7 @@ ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency)) +
   ) +
   geom_smooth(method = "lm", se = FALSE)
 
-ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = `Smoking Status`)) +
   geom_point() +
   theme_bw() +
   geom_jitter(width = 0.15, height = 0, size = 2) +
@@ -106,26 +110,26 @@ ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoki
 
 ```{r}
 ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +
-  geom_jitter(width = 0.15, height = 0, size = 2, alpha = 0.5) +  
+  geom_jitter(width = 0.15, height = 0, size = 2, alpha = 0.4) +  
+  geom_smooth(method = "lm", se = FALSE) +
   theme_minimal() +
   theme(panel.grid.minor = element_blank()) +
   labs(
     y = "Sleep Efficiency",
     x = "Alcohol Consumption",
     title = "Alcohol Consumption Decreases Sleep Efficiency"
-  ) +
-  geom_smooth(method = "lm", se = FALSE)
+  ) 
 
-ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +
+ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = `Smoking Status`, fill = `Smoking Status`)) +
   geom_jitter(width = 0.15, height = 0, size = 2, alpha = .5) +
+  geom_smooth(method = "lm") +
   theme_minimal() +
   theme(panel.grid.minor = element_blank()) +
   labs(
     y = "Sleep Efficiency",
     x = "Exercise Frequency",
     title = "Exercise Increases Sleep Efficiency",
-  ) +
-  geom_smooth(method = "lm")
+  ) 
 ```
 
 
