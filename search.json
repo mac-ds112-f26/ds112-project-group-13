@@ -2,9 +2,69 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "Project Title",
+    "title": "What Shapes a Good Night’s Sleep",
     "section": "",
-    "text": "Your report goes here.\n\nCode# a test code chunk",
+    "text": "Motivation\nSleep is one of the few things almost everyone does every day, yet many people struggle to get enough of it or to sleep well. As college students, this felt relevant to us as it is very common to have late nights, maybe even all-nighters, and stressful weeks.\nWe were motivated by the idea that sleep is likely not just a matter of going to bed early: it’s shaped by everyday habits and conditions like stress, exercise, alcohol use, and body weight, and understanding those links could help people make small changes with real payoffs.\nThere are a wide range of ways in which the effects of sleep can show up in our everyday lives. It can affect our health, mood, and academic performance, which is why it is important to understand how our everyday habits shape our sleep.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#research-question",
+    "href": "index.html#research-question",
+    "title": "What Shapes a Good Night’s Sleep",
+    "section": "Research Question",
+    "text": "Research Question\nHow do lifestyle factors (stress, physical activity, alcohol, BMI, etc.) relate to how long and how well people sleep?\nOur key goals are to:\n\nIdentify which lifestyle factors are most strongly associated with sleep duration, sleep quality, and sleep efficiency.\nCompare how consistently each factor shows up across the datasets we examined.\nUnderstand which factors appear to matter most and where the evidence is weaker.\n\nThe main ideas we want to communicate are that stress is the most consistent factor, affecting both how long and how well people sleep. Sleep disorders cluster at higher BMIs. Alcohol appears to reduce sleep efficiency, while exercise appears to improve it.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#background",
+    "href": "index.html#background",
+    "title": "What Shapes a Good Night’s Sleep",
+    "section": "Background",
+    "text": "Background\nTerms and assumptions to know:\n\nSleep duration: hours of sleep per night.\nSleep quality: a self-reported rating on a 1–10 scale.\nSleep efficiency: the proportion of time in bed actually spent asleep (values range from about 0.5 to 1.0 in our data).\nStress level: a self-reported rating on a 1–10 scale, where higher means more stress.\nBMI categories: Normal, Overweight, and Obese, used to group people.\nSleep disorders: insomnia (difficulty falling or staying asleep) and sleep apnea (repeated breathing interruptions during sleep).\nAlcohol consumption: The number of drinks consumed in the 24 ours prior to bedtime.\nExercise frequency: The number of times the test subject exercises each week\nSmoking status: Whether or not the test subject smokes\n\nAssumptions and caveats Most variables are self-reported, so they reflect people’s own perceptions and may be imprecise. Many measures, such as stress, are on a relative 1–10 scale, which makes direct comparison across variables difficult. Because our analysis so far is exploratory, we describe relationships rather than claiming that any one factor causes better or worse sleep.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#data",
+    "href": "index.html#data",
+    "title": "What Shapes a Good Night’s Sleep",
+    "section": "Data",
+    "text": "Data\nOur primary data source comes from a sleep study conducted through the University of Minnesota. It contains survey responses from 400 volunteers about their sleep and lifestyle, including how long and how well they slept, their stress level, physical activity, alcohol use, smoking status, BMI category, and any diagnosed sleep disorder.\nWe obtained the data from Kaggle, and it is available here: https://www.kaggle.com/datasets/uom190346a/sleep-health-and-lifestyle-dataset/data. The original source is the University of Minnesota.\nThe data had no missing values. The BMI category column used both “Normal” and “Normal Weight” for the same group, so we combined them into “Normal.” We also standardized the column names, converted gender, occupation, BMI category, and sleep disorder to categorical variables, split blood pressure into separate systolic and diastolic columns, and removed the person ID column before plotting.\nOur secondary data source comes from the ENSIAS, which is a public engineering school in Rabat, Morocco focused on computer science and information systems. They conducted a sleep study on 452 participants.\n\nShow data cleaning codelibrary(DataExplorer)\nlibrary(tidyverse)\nlibrary(janitor)\nlibrary(dplyr)\ngetwd()\n\n[1] \"/Users/gretchenhappel/Documents/ds112-project-group-13\"\n\nShow data cleaning codesleep_data &lt;- read_csv(\"data/raw/Sleep_health_and_lifestyle_dataset.csv\") |&gt;\n  clean_names() |&gt;\n  mutate(\n    bmi_category = case_when(\n      bmi_category == \"Normal Weight\" ~ \"Normal\",\n      TRUE ~ bmi_category),\n    gender = factor(gender),\n    occupation = factor(occupation),\n    bmi_category = factor(bmi_category,\n                          levels = c(\"Normal\", \"Overweight\", \"Obese\")),\n    sleep_disorder = factor(sleep_disorder)) |&gt;\n  separate(blood_pressure, into = c(\"systolic\", \"diastolic\"),\n           sep = \"/\", convert = TRUE)\n\nsleep2 &lt;- read.csv(\"data/raw/Sleep_Efficiency.csv\")\nsleep1 &lt;- sleep2 |&gt;\n    select(-ID, -Bedtime, -'Wakeup.time')\n\n\n\nsleep_plot &lt;- sleep_data |&gt; select(-person_id)",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#data-insights",
+    "href": "index.html#data-insights",
+    "title": "What Shapes a Good Night’s Sleep",
+    "section": "Data Insights",
+    "text": "Data Insights\n\nShow correlation plot code# Correlation Plot\nplot_correlation(sleep_plot, type = \"continuous\")\n\n\n\n\n\n\n\n\nWe started by making a correlation plot to examine which variables, if any, were related. We found that the most notable relationships were between stress level and quality of sleep (a correlation on -0.9) and between quality of sleep and sleep duration (a correlation of 0.88) which intuitively makes a lot of sense. This gave us an idea of what area we wanted to explore more next: stress.\n\n\nShow stress and sleep duration code# Stress and sleep duration plot\nggplot(sleep_data, aes(x = factor(stress_level), y = sleep_duration)) +\n  geom_boxplot(fill = \"lightblue\") +\n  labs(x = \"Stress level\", y = \"Sleep duration (hours)\",\n       title = \"People with more stress sleep less\") +\n  theme_minimal()\n\n\n\n\n\n\n\n\nExplain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.\n\n\nShow stress and sleep quality code# Stress and sleep quality plot\nsleep_plot |&gt;\n  count(stress_level, quality_of_sleep) |&gt;\n  ggplot(aes(x = factor(stress_level), y = factor(quality_of_sleep), fill = n)) +\n  geom_tile(color = \"white\") +\n  geom_text(aes(label = n), color = \"black\", size = 3) + \n  scale_fill_gradient(low = \"#f0f0f0\", high = \"#2c7fb8\") +\n  labs(\n    x = \"Stress Level\", \n    y = \"Quality of Sleep\", \n    fill = \"Count\",\n    title = \"Distribution of Sleep Quality by Stress Level\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\nThis plot shows how quality of sleep varies with stress level. The most important thing to notice from this plot is the general trend that as stress levels increase, participants report a lower quality of sleep. The specific number of participants that report each combination is less relevant. This confirms what we already suspected. As we saw in the correlation plot, and confirmed in the previous boxplot, stress and sleep quality have a strong negative relationship. Because we also observed a relationship between sleep quality and duration in the correlation plot, this plot brings it all together and shows how sleep quality and stress level are also negatively related.\n\n\nShow BMI and sleep disorders code# BMI and sleep disorders plot\n\n#get code from Beckett\n\n\n\nExplain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.\n\n\nShow stress and sleep disorders code# Stress and sleep disorders plot\n\n#get code from Beckett\n\n\n\nExplain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.\n\n\nShow sleep efficiency and alcohol code# Sleep efficiency and alcohol plot\nggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +\n  geom_point() +\n  theme_bw() +\n  geom_jitter(width = 0.15, height = 0, size = 2) +\n  labs(\n    y = \"Sleep Efficiency\",\n    x = \"Alcohol Consumption\"\n  ) +\n  geom_smooth(method = \"lm\", se = FALSE)\n\n\n\n\n\n\n\n\nExplain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.\n\n\nShow sleep efficiency, exercise, and smoking code# Sleep efficiency, exercise, and smoking plot\nggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +\n  geom_point() +\n  theme_bw() +\n  geom_jitter(width = 0.15, height = 0, size = 2) +\n   labs(\n    y = \"Sleep Efficiency\",\n    x = \"Exercise Frequency\"\n  ) +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\nExplain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#conclusions-big-picture",
+    "href": "index.html#conclusions-big-picture",
+    "title": "What Shapes a Good Night’s Sleep",
+    "section": "Conclusions / Big Picture",
+    "text": "Conclusions / Big Picture\nAcross our analyses, stress was the most consistent factor in how people sleep: higher stress went along with shorter sleep (about two fewer hours between the lowest and highest stress groups) and with lower sleep quality (a correlation of about -0.9). Sleep disorders clustered at higher BMIs, and stress barely differed between disorder groups, so these appear to work through different routes. Alcohol was associated with lower sleep efficiency, and exercise with higher sleep efficiency. Together, this suggests that sleep is shaped by several everyday factors at once, with stress management the most promising place to start.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
+    ]
+  },
+  {
+    "objectID": "index.html#limitations-and-future-work",
+    "href": "index.html#limitations-and-future-work",
+    "title": "What Shapes a Good Night’s Sleep",
+    "section": "Limitations and Future Work",
+    "text": "Limitations and Future Work\nLimitations Most variables are self-reported and use relative 1-10 scales, which makes them imprecise and hard to compare. Participants were volunteers, so they may not represent the wider population. We also looked at only one or two variables at a time, without accounting for other factors.\nFuture Work A regression model including stress, exercise, alcohol, BMI, and smoking together would show which factors still matter once the others are controlled for. Objective data, such as from wearable sleep trackers, and a larger, more diverse sample would also strengthen the findings.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Report</span>"
     ]
@@ -12,34 +72,133 @@
   {
     "objectID": "eda/eda-member1.html",
     "href": "eda/eda-member1.html",
-    "title": "Member 1 First Name & Last Name Initial",
+    "title": "Gretchen H",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Your exploratory data analysis of the team datasets go here.\n\nCodelibrary(DataExplorer)\nlibrary(tidyverse)\nlibrary(janitor)\n\nsleep_data &lt;- read_csv(\"../data/raw/Sleep_health_and_lifestyle_dataset.csv\") |&gt;\n  clean_names() |&gt;\n  mutate(\n    bmi_category = case_when(\n      bmi_category == \"Normal Weight\" ~ \"Normal\",\n      TRUE ~ bmi_category),\n    gender = factor(gender),\n    occupation = factor(occupation),\n    bmi_category = factor(bmi_category,\n                          levels = c(\"Normal\", \"Overweight\", \"Obese\")),\n    sleep_disorder = factor(sleep_disorder)) |&gt;\n  separate(blood_pressure, into = c(\"systolic\", \"diastolic\"),\n           sep = \"/\", convert = TRUE)\n\n\n\nsleep_plot &lt;- sleep_data |&gt; select(-person_id)\n\n\n\nCode#Structure\nglimpse(sleep_data)\n\nRows: 374\nColumns: 14\n$ person_id               &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14,…\n$ gender                  &lt;fct&gt; Male, Male, Male, Male, Male, Male, Male, Male…\n$ age                     &lt;dbl&gt; 27, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, 29…\n$ occupation              &lt;fct&gt; Software Engineer, Doctor, Doctor, Sales Repre…\n$ sleep_duration          &lt;dbl&gt; 6.1, 6.2, 6.2, 5.9, 5.9, 5.9, 6.3, 7.8, 7.8, 7…\n$ quality_of_sleep        &lt;dbl&gt; 6, 6, 6, 4, 4, 4, 6, 7, 7, 7, 6, 7, 6, 6, 6, 6…\n$ physical_activity_level &lt;dbl&gt; 42, 60, 60, 30, 30, 30, 40, 75, 75, 75, 30, 75…\n$ stress_level            &lt;dbl&gt; 6, 8, 8, 8, 8, 8, 7, 6, 6, 6, 8, 6, 8, 8, 8, 8…\n$ bmi_category            &lt;fct&gt; Overweight, Normal, Normal, Obese, Obese, Obes…\n$ systolic                &lt;int&gt; 126, 125, 125, 140, 140, 140, 140, 120, 120, 1…\n$ diastolic               &lt;int&gt; 83, 80, 80, 90, 90, 90, 90, 80, 80, 80, 80, 80…\n$ heart_rate              &lt;dbl&gt; 77, 75, 75, 85, 85, 85, 82, 70, 70, 70, 70, 70…\n$ daily_steps             &lt;dbl&gt; 4200, 10000, 10000, 3000, 3000, 3000, 3500, 80…\n$ sleep_disorder          &lt;fct&gt; None, None, None, Sleep Apnea, Sleep Apnea, In…\n\nCodeintroduce(sleep_data)\n\n# A tibble: 1 × 9\n   rows columns discrete_columns continuous_columns all_missing_columns\n  &lt;int&gt;   &lt;int&gt;            &lt;int&gt;              &lt;int&gt;               &lt;int&gt;\n1   374      14                4                 10                   0\n# ℹ 4 more variables: total_missing_values &lt;int&gt;, complete_rows &lt;int&gt;,\n#   total_observations &lt;int&gt;, memory_usage &lt;dbl&gt;\n\n\n\nCode# Categorical Variables\nplot_bar(sleep_plot)\n\n\n\n\n\n\nCodeplot_bar(sleep_plot, with = \"quality_of_sleep\")\n\n\n\n\n\n\n\n\nIn the frequency plot, gender is nearly evenly split, but the other variables are not: Nurse, Doctor, and Engineer are the most common occupations. Most people have a Normal BMI, and most have no sleep disorder. The sleep quality plot mostly mirrors these group sizes, since it adds up scores, so it shows how common each group is rather than which group sleeps better.\n\n\nCode# Numerical variables\nplot_histogram(sleep_plot)\n\n\n\n\n\n\nCodeplot_density(sleep_plot)\n\n\n\n\n\n\n\n\nMany variables, like daily steps, physical activity, blood pressure, and stress, cluster at a few specific values, and heart rate is skewed toward lower values. Sleep quality is concentrated between 6 and 9, with very few low scores.\n\n\nCode# Relationships\nplot_correlation(sleep_plot, type = \"continuous\")\n\n\n\n\n\n\n\n\nThe strongest negative relationship is between stress level and quality of sleep (-0.9), meaning higher stress is closely linked to poorer sleep.\n\n\nCode# Numeric variables across groups\nplot_boxplot(sleep_plot, by = \"sleep_disorder\")\n\n\n\n\n\n\nCodeplot_boxplot(sleep_plot, by = \"gender\")\n\n\n\n\n\n\nCodeplot_boxplot(sleep_plot, by = \"bmi_category\")\n\n\n\n\n\n\n\n\nThese boxplots reveal that people with sleep apnea or insomnia generally have much lower sleep quality and duration than those without a disorder. They also show that individuals with obesity tend to have higher blood pressure, lower daily step counts, and shorter sleep than those with a normal BMI.\n\n\nCode# Numeric variables vs. sleep quality\nplot_scatterplot(\n  sleep_plot |&gt; select(quality_of_sleep, sleep_duration, stress_level,\n                       physical_activity_level, heart_rate, daily_steps),by = \"quality_of_sleep\")\n\n\n\n\n\n\n\n\nThese scatterplots show that sleep quality is strongly tied to sleep duration. Longer sleep clearly leads to better quality. In contrast, daily steps, heart rate, physical activity, and stress level show no clear pattern with sleep quality.",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Member 1 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>2</span>  <span class='chapter-title'>Gretchen H</span>"
     ]
   },
   {
     "objectID": "eda/eda-member2.html",
     "href": "eda/eda-member2.html",
-    "title": "Member 2 First Name & Last Name Initial",
+    "title": "Kai S",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Your exploratory data analysis of the team datasets go here.\n\nCodelibrary(dplyr)\nlibrary(tidyverse)\nlibrary(DataExplorer)\ngetwd()\n\n[1] \"/Users/gretchenhappel/Documents/ds112-project-group-13/eda\"\n\nCodesleep2 &lt;- read.csv(\"../data/raw/Sleep_Efficiency.csv\")\n\n\n\nCodeintroduce(sleep)\n\n  rows columns discrete_columns continuous_columns all_missing_columns\n1   20       3                2                  1                   0\n  total_missing_values complete_rows total_observations memory_usage\n1                    0            20                 60         3544\n\nCodeplot_intro(sleep)\n\n\n\n\n\n\nCodecolSums(is.na(sleep))\n\nextra group    ID \n    0     0     0 \n\nCode# A portion of our data are missing observations\nsleep1 &lt;- sleep2 |&gt;\n    select(-ID, -Bedtime, -'Wakeup.time')\n\n\n\nCodeplot_bar(sleep1)\n\n\n\n\n\n\nCode# We can see from the bar plot that there are a relatively similar amount of men and women, with the majoirty of respondents not smoking\n\n\n\nCodeplot_correlation(\n  sleep1,\n  ggtheme = theme_minimal(),\n  cor_args = list(\"use\" = \"pairwise.complete.obs\")\n)\n\n\n\n\n\n\n\n\nCodecreate_report(sleep1, y = \"Sleep.efficiency\")\n\n\n  |                                           \n  |                                     |   0%\n  |                                           \n  |.                                    |   2%                                 \n  |                                           \n  |..                                   |   4% [global_options]                \n  |                                           \n  |..                                   |   7%                                 \n  |                                           \n  |...                                  |   9% [introduce]                     \n  |                                           \n  |....                                 |  11%                                 \n  |                                           \n  |.....                                |  13% [plot_intro]                    \n\n\n\n  |                                           \n  |......                               |  15%                                 \n  |                                           \n  |......                               |  17% [data_structure]                \n  |                                           \n  |.......                              |  20%                                 \n  |                                           \n  |........                             |  22% [missing_profile]               \n\n\n\n  |                                           \n  |.........                            |  24%                                 \n  |                                           \n  |..........                           |  26% [univariate_distribution_header]\n  |                                           \n  |..........                           |  28%                                 \n  |                                           \n  |...........                          |  30% [plot_histogram]                \n\n\n\n  |                                           \n  |............                         |  33%                                 \n  |                                           \n  |.............                        |  35% [plot_response_histogram]       \n\n\n\n  |                                           \n  |..............                       |  37%                                 \n  |                                           \n  |..............                       |  39% [plot_density]                  \n  |                                           \n  |...............                      |  41%                                 \n  |                                           \n  |................                     |  43% [plot_response_density]         \n  |                                           \n  |.................                    |  46%                                 \n  |                                           \n  |..................                   |  48% [plot_frequency_bar]            \n\n\n\n  |                                           \n  |..................                   |  50%                                 \n  |                                           \n  |...................                  |  52% [plot_response_bar]             \n  |                                           \n  |....................                 |  54%                                 \n  |                                           \n  |.....................                |  57% [plot_with_bar]                 \n  |                                           \n  |......................               |  59%                                 \n  |                                           \n  |.......................              |  61% [plot_normal_qq]                \n\n\n\n  |                                           \n  |.......................              |  63%                                 \n  |                                           \n  |........................             |  65% [plot_response_qq]              \n\n\n\n  |                                           \n  |.........................            |  67%                                 \n  |                                           \n  |..........................           |  70% [plot_by_qq]                    \n  |                                           \n  |...........................          |  72%                                 \n  |                                           \n  |...........................          |  74% [correlation_analysis]          \n\n\n\n  |                                           \n  |............................         |  76%                                 \n  |                                           \n  |.............................        |  78% [principal_component_analysis]  \n\n\n\n  |                                           \n  |..............................       |  80%                                 \n  |                                           \n  |...............................      |  83% [bivariate_distribution_header] \n  |                                           \n  |...............................      |  85%                                 \n  |                                           \n  |................................     |  87% [plot_response_boxplot]         \n\n\n\n  |                                           \n  |.................................    |  89%                                 \n  |                                           \n  |..................................   |  91% [plot_by_boxplot]               \n  |                                           \n  |...................................  |  93%                                 \n  |                                           \n  |...................................  |  96% [plot_response_scatterplot]     \n\n\n\n  |                                           \n  |.................................... |  98%                                 \n  |                                           \n  |.....................................| 100% [plot_by_scatterplot]           \n                                                                                                                           \n\n\n/Applications/RStudio.app/Contents/Resources/app/quarto/bin/tools/aarch64/pandoc +RTS -K512m -RTS /Users/gretchenhappel/Documents/ds112-project-group-13/eda/report.knit.md --to html4 --from markdown+autolink_bare_uris+tex_math_single_backslash --output /Users/gretchenhappel/Documents/ds112-project-group-13/eda/report.html --lua-filter /Library/Frameworks/R.framework/Versions/4.6/Resources/library/rmarkdown/rmarkdown/lua/pagebreak.lua --lua-filter /Library/Frameworks/R.framework/Versions/4.6/Resources/library/rmarkdown/rmarkdown/lua/latex-div.lua --lua-filter /Library/Frameworks/R.framework/Versions/4.6/Resources/library/rmarkdown/rmarkdown/lua/table-classes.lua --embed-resources --standalone --variable bs3=TRUE --section-divs --table-of-contents --toc-depth 6 --template /Library/Frameworks/R.framework/Versions/4.6/Resources/library/rmarkdown/rmd/h/default.html --syntax-highlighting none --variable highlightjs=1 --variable theme=yeti --mathjax --variable 'mathjax-url=https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML' --include-in-header /var/folders/kj/6x6hljpd76q2jlhxj9ygmrtm0000gn/T//RtmpEWfEq9/rmarkdown-str173635b8b3e2b.html \n\nCode# Theres a lot of info here but a few insights are that caffeine and alcohol greater reduce sleep efficiency and increase awakenings\n\n\n\nCodek &lt;- ggplot(sleep1, aes(x = `Sleep.efficiency`, y = `Caffeine.consumption`)) +\n  geom_point()\n\nggsave(\"Testplot.png\", plot = k, dpi = 300)\n\n\n\nCodeggplot(sleep1, aes(y = `Sleep.efficiency`, x = Alcohol.consumption)) +\n  geom_point() +\n  theme_bw() +\n  geom_jitter(width = 0.15, height = 0, size = 2) +\n  labs(\n    y = \"Sleep Efficiency\",\n    x = \"Alcohol Consumption\"\n  ) +\n  geom_smooth(method = \"lm\", se = FALSE)\n\n\n\n\n\n\nCodeggplot(sleep1, aes(y = `Sleep.efficiency`, x = Caffeine.consumption)) +\n  geom_point() +\n  theme_bw() +\n  labs(\n    y = \"Sleep Efficiency\",\n    x = \"Caffeine Consumption\"\n  ) +\n  geom_smooth(method = \"lm\", se = FALSE)\n\n\n\n\n\n\nCodeggplot(sleep1, aes(y = `Sleep.efficiency`, x = Age)) +\n  geom_point() +\n  theme_bw() +\n   labs(\n    y = \"Sleep Efficiency\",\n    x = \"Age\"\n  ) +\n  geom_smooth(method = \"lm\", se = FALSE)\n\n\n\n\n\n\nCodeggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency)) +\n  geom_point() +\n  theme_bw() +\n   labs(\n    y = \"Sleep Efficiency\",\n    x = \"Exercise Frequency\"\n  ) +\n  geom_smooth(method = \"lm\", se = FALSE)\n\n\n\n\n\n\nCodeggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = Smoking.status)) +\n  geom_point() +\n  theme_bw() +\n  geom_jitter(width = 0.15, height = 0, size = 2) +\n   labs(\n    y = \"Sleep Efficiency\",\n    x = \"Exercise Frequency\"\n  ) +\n  geom_smooth(method = \"lm\")\n\n\n\n\n\n\n\n\nCodeggplot(sleep1, aes(x = Exercise.frequency, y = Sleep.efficiency,\n                color = Smoking.status, fill = Smoking.status)) +\n  geom_jitter(width = 0.15, height = 0, size = 2) +\n  geom_smooth(method = \"lm\", alpha = 0.15) +\n  scale_color_manual(values = c(No = \"#2b6cb0\", Yes = \"#dd6b20\")) +\n  scale_fill_manual(values = c(No = \"#2b6cb0\", Yes = \"#dd6b20\")) +\n  labs(\n    title = \"Exercise is linked to better sleep, more so for non-smokers\",\n    x = \"Exercise frequency (days per week)\",\n    y = \"Sleep efficiency (proportion)\",\n    color = \"Smoker\", fill = \"Smoker\"\n  ) +\n  theme(panel.grid.minor = element_blank(), legend.position = \"bottom\")",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Member 2 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>3</span>  <span class='chapter-title'>Kai S</span>"
     ]
   },
   {
     "objectID": "eda/eda-member3.html",
     "href": "eda/eda-member3.html",
-    "title": "Member 3 First Name & Last Name Initial",
+    "title": "Beckett A",
     "section": "",
-    "text": "Your exploratory data analysis of the team datasets go here.",
+    "text": "Research question\nYour exploratory data analysis of the team datasets go here.\nWhat lifestyle and health factors are related to how much people sleep, and to whether they have a sleep disorder?",
     "crumbs": [
       "EDA",
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Member 3 First Name & Last Name Initial</span>"
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#setup",
+    "href": "eda/eda-member3.html#setup",
+    "title": "Beckett A",
+    "section": "Setup",
+    "text": "Setup\n\nCodelibrary(tidyverse)\n\nsleep &lt;- read_csv(\"../data/raw/Sleep_health_and_lifestyle_dataset.csv\")",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#first-look",
+    "href": "eda/eda-member3.html#first-look",
+    "title": "Beckett A",
+    "section": "First look",
+    "text": "First look\n\nCodeglimpse(sleep)\n\nRows: 374\nColumns: 13\n$ `Person ID`               &lt;dbl&gt; 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 1…\n$ Gender                    &lt;chr&gt; \"Male\", \"Male\", \"Male\", \"Male\", \"Male\", \"Mal…\n$ Age                       &lt;dbl&gt; 27, 28, 28, 28, 28, 28, 29, 29, 29, 29, 29, …\n$ Occupation                &lt;chr&gt; \"Software Engineer\", \"Doctor\", \"Doctor\", \"Sa…\n$ `Sleep Duration`          &lt;dbl&gt; 6.1, 6.2, 6.2, 5.9, 5.9, 5.9, 6.3, 7.8, 7.8,…\n$ `Quality of Sleep`        &lt;dbl&gt; 6, 6, 6, 4, 4, 4, 6, 7, 7, 7, 6, 7, 6, 6, 6,…\n$ `Physical Activity Level` &lt;dbl&gt; 42, 60, 60, 30, 30, 30, 40, 75, 75, 75, 30, …\n$ `Stress Level`            &lt;dbl&gt; 6, 8, 8, 8, 8, 8, 7, 6, 6, 6, 8, 6, 8, 8, 8,…\n$ `BMI Category`            &lt;chr&gt; \"Overweight\", \"Normal\", \"Normal\", \"Obese\", \"…\n$ `Blood Pressure`          &lt;chr&gt; \"126/83\", \"125/80\", \"125/80\", \"140/90\", \"140…\n$ `Heart Rate`              &lt;dbl&gt; 77, 75, 75, 85, 85, 85, 82, 70, 70, 70, 70, …\n$ `Daily Steps`             &lt;dbl&gt; 4200, 10000, 10000, 3000, 3000, 3000, 3500, …\n$ `Sleep Disorder`          &lt;chr&gt; \"None\", \"None\", \"None\", \"Sleep Apnea\", \"Slee…\n\n\nThe data has 374 people and 13 variables. Each row is one person. Key variables:\n\n\nSleep Duration: hours of sleep per day\n\nQuality of Sleep: self-rating from 1 to 10\n\nStress Level: self-rating from 1 to 10\n\nPhysical Activity Level: minutes per day\n\nBMI Category: Normal, Overweight, or Obese\n\nSleep Disorder: None, Insomnia, or Sleep Apnea",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#data-checks",
+    "href": "eda/eda-member3.html#data-checks",
+    "title": "Beckett A",
+    "section": "Data checks",
+    "text": "Data checks\n\nCode# Missing values in each column\ncolSums(is.na(sleep))\n\n              Person ID                  Gender                     Age \n                      0                       0                       0 \n             Occupation          Sleep Duration        Quality of Sleep \n                      0                       0                       0 \nPhysical Activity Level            Stress Level            BMI Category \n                      0                       0                       0 \n         Blood Pressure              Heart Rate             Daily Steps \n                      0                       0                       0 \n         Sleep Disorder \n                      0 \n\nCode# BMI labels\nsleep |&gt; count(`BMI Category`)\n\n# A tibble: 4 × 2\n  `BMI Category`     n\n  &lt;chr&gt;          &lt;int&gt;\n1 Normal           195\n2 Normal Weight     21\n3 Obese             10\n4 Overweight       148\n\n\nThere are no missing values. BMI Category uses both “Normal” and “Normal Weight” for the same group, so I combine them.\n\nCodesleep &lt;- sleep |&gt;\n  mutate(`BMI Category` = if_else(`BMI Category` == \"Normal Weight\", \"Normal\", `BMI Category`))",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#how-much-do-people-sleep",
+    "href": "eda/eda-member3.html#how-much-do-people-sleep",
+    "title": "Beckett A",
+    "section": "How much do people sleep?",
+    "text": "How much do people sleep?\n\nCodeggplot(sleep, aes(x = `Sleep Duration`)) +\n  geom_histogram(binwidth = 0.2, fill = \"steelblue\", color = \"white\") +\n  labs(x = \"Sleep duration (hours)\", y = \"Number of people\",\n       title = \"Most people sleep between 6 and 8.5 hours\") +\n  theme_minimal()\n\n\n\n\n\n\n\nSleep ranges from 5.8 to 8.5 hours, with an average of about 7.1 hours.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#stress-and-sleep",
+    "href": "eda/eda-member3.html#stress-and-sleep",
+    "title": "Beckett A",
+    "section": "Stress and sleep",
+    "text": "Stress and sleep\n\nCodeggplot(sleep, aes(x = factor(`Stress Level`), y = `Sleep Duration`)) +\n  geom_boxplot(fill = \"lightblue\") +\n  labs(x = \"Stress level\", y = \"Sleep duration (hours)\",\n       title = \"People with more stress sleep less\") +\n  theme_minimal()\n\n\n\n\n\n\n\nStress has the clearest relationship with sleep. People at stress level 3 sleep about 8.2 hours on average, while people at stress level 8 sleep about 6.1 hours.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#physical-activity-and-sleep",
+    "href": "eda/eda-member3.html#physical-activity-and-sleep",
+    "title": "Beckett A",
+    "section": "Physical activity and sleep",
+    "text": "Physical activity and sleep\n\nCodeggplot(sleep, aes(x = `Physical Activity Level`, y = `Sleep Duration`)) +\n  geom_jitter(alpha = 0.4) +\n  geom_smooth(method = \"lm\", se = FALSE, color = \"red\") +\n  labs(x = \"Physical activity (minutes per day)\", y = \"Sleep duration (hours)\",\n       title = \"Physical activity has only a weak link to sleep\") +\n  theme_minimal()\n\n\n\n\n\n\n\nMore active people sleep slightly more, but the relationship is weak.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#sleep-disorders-and-bmi",
+    "href": "eda/eda-member3.html#sleep-disorders-and-bmi",
+    "title": "Beckett A",
+    "section": "Sleep disorders and BMI",
+    "text": "Sleep disorders and BMI\n\nCodeggplot(sleep, aes(x = `BMI Category`, fill = `Sleep Disorder`)) +\n  geom_bar(position = \"fill\") +\n  labs(x = \"BMI category\", y = \"Share of people\",\n       title = \"Sleep disorders are much more common among overweight people\") +\n  theme_minimal()\n\n\n\n\n\n\n\nMost people with a normal BMI have no sleep disorder. Most overweight people have either insomnia or sleep apnea, and every obese person in the data has a sleep disorder.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#sleep-disorders-and-occupation",
+    "href": "eda/eda-member3.html#sleep-disorders-and-occupation",
+    "title": "Beckett A",
+    "section": "Sleep disorders and occupation",
+    "text": "Sleep disorders and occupation\n\nCodeggplot(sleep, aes(y = Occupation, fill = `Sleep Disorder`)) +\n  geom_bar() +\n  labs(x = \"Number of people\", y = NULL,\n       title = \"Sleep disorders by occupation\") +\n  theme_minimal()\n\n\n\n\n\n\n\nSleep apnea is concentrated among nurses, and insomnia among salespeople and teachers. Some jobs have very few people (for example, only one manager), so I would not draw conclusions about those.",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
+    ]
+  },
+  {
+    "objectID": "eda/eda-member3.html#reflection",
+    "href": "eda/eda-member3.html#reflection",
+    "title": "Beckett A",
+    "section": "Reflection",
+    "text": "Reflection\nWhat I learned: Stress is the factor most strongly related to sleep. People with more stress sleep less. Sleep disorders are closely tied to BMI and differ a lot by occupation.\nWhat I can’t answer yet: Whether stress causes poor sleep or the other way around. This data only shows that the two are related.\nWhat surprised me: Many rows are exact copies of each other. Only 132 of the 374 rows are unique, so the data may be partly made up, and the real sample size is smaller than it looks.\nFollow-up questions:\n\nIs the link between stress and sleep the same within each occupation?\nAre nurses’ high sleep apnea rates explained by their age or BMI?",
+    "crumbs": [
+      "EDA",
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Beckett A</span>"
     ]
   },
   {
@@ -58,7 +217,7 @@
     "href": "appx/proposal.html#description",
     "title": "Appendix A — Sleep Quality Proposal",
     "section": "",
-    "text": "Our project will explore the relationship between sleep quality and lifestyle factors, with a focus on caffeine consumption and screen time. We will investigate whether these factors are associated with differences in sleep duration and perceived sleep quality, and identify any notable patterns or relationships in the data.",
+    "text": "Our project will explore the relationship between sleep quality and lifestyle factors, with a focus on factors such as stress and overall health. We will investigate whether these factors are associated with differences in sleep duration and perceived sleep quality, and identify any notable patterns or relationships in the data.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Sleep Quality Proposal</span>"
@@ -69,7 +228,7 @@
     "href": "appx/proposal.html#research-questions",
     "title": "Appendix A — Sleep Quality Proposal",
     "section": "Research Questions",
-    "text": "Research Questions\n\nWhat lifestyle factors are most strongly associated with sleep quality? How are caffeine consumption and screen time related to sleep duration and quality? Do sleep patterns and quality differ across people with different lifestyle habits?",
+    "text": "Research Questions\n\nWhat lifestyle factors are most strongly associated with sleep quality? How are stress levels related to sleep duration and quality? Do sleep patterns and quality differ across people with different lifestyle habits?",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Sleep Quality Proposal</span>"
@@ -91,7 +250,7 @@
     "href": "appx/proposal.html#motivations",
     "title": "Appendix A — Sleep Quality Proposal",
     "section": "Motivations",
-    "text": "Motivations\n\nAs college students, we are part of a demographic that often struggles to get enough sleep. We were interested in exploring how common lifestyle factors, such as caffeine consumption and screen time, may contribute to sleep quality.",
+    "text": "Motivations\n\nAs college students, we are part of a demographic that often struggles to get enough sleep. We were interested in exploring how common lifestyle factors, such as stress, may contribute to sleep quality.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>A</span>  <span class='chapter-title'>Sleep Quality Proposal</span>"
@@ -146,7 +305,7 @@
     "href": "appx/case-study.html",
     "title": "Appendix B — Case Study",
     "section": "",
-    "text": "Your case study go here.",
+    "text": "Gretchen’s Case Study\nData Story: The Russian army was virtually replaced in one year of war\nThe story opens with its main claim in headline, so the reader knows the argument before seeing any data. It then uses a hero image of marching soldiers, a short intro, and a comparison (about 109,000 soldiers went to war in February, more than all the 20- and 21-year-old men in Switzerland) to set the scale. The data story is organized by time, using the same layout to represent each month: a block for the army’s size, new soldiers coming in from the top, and soldiers killed, wounded, or withdrawn coming out at the bottom. Because the layout stays consistent, readers can easily see what changes. The explanations appear right on the chart rather than in a separate legend, and short paragraphs between the frames connect the numbers to real events in the war.\nThe pacing starts slow and speeds up. February, March, and April each get their own section, while later months are grouped together. The story also builds credibility by comparing the model’s numbers with other claims, such as Russia’s official casualty figures, and by being upfront that the model is a conservative estimate that gets less accurate as there is less information available. Overall, the data story is built to make is as easy as possible for the reader, who just has to scroll through a guided walkthrough, with the data and annotations building one clear argument.\nReference: Huwiler, S., Oesch, J., & Kräuchi, A. (2023). “The Russian army was virtually replaced in one year of war,” https://www.nzz.ch/english/russian-losses-in-the-first-year-of-the-war-in-ukraine-visualized-ld.1744594\n\n\nKai’s Case study\nArticle: Twin Cities Police and Their Use of Force\nThe article introduces its topic in the title and grabs our attention in the first few lines with a strong hook. The article states that the Minneapolis Police Department and St. Paul Police Department both have some of the highest police force use rates in the country. The Minneapolis Police Department is notorious for its murder of George Floyd in 2020. We are then shown a graph with the use of force numbers that both departments exhibit. Alarmingly, since 2018 use of force rates have been steadily increasing even as both departments are top five in the nation for use of force. The article goes on to describe what use of force means and mentions that the data are only as accurate as the individual departments are willing to accurately report. Both departments use force on between two and three of their thousand residents and rank third and fourth in the nation respectively. Many of the altercations between police and residents resulted in injuries and were often unjust. A report found that force was often used against residents who hadnt done anything, had engaged in petty crime and were unarmed. Officers were also found to have coerced residents into doing things that they had the legal right to refuse. The article finishes off with a sobering reminder that police overwhelmingly interact with black residents.",
     "crumbs": [
       "Appendices",
       "<span class='chapter-number'>B</span>  <span class='chapter-title'>Case Study</span>"
