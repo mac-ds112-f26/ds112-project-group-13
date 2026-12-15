@@ -85,6 +85,12 @@ sleep_plot <- sleep_data |> select(-person_id)
 
 
 ## Data Insights
+\
+To view our video, presenting our data, see the following link:
+{{< video https://youtu.be/w8Vcv7xgDP0 >}}
+\
+To view the slides used in the presentation see the following: 
+![Presentation_Slides](docs/Presentation_slides.pdf){width=100% height=800}
 
 ```{r}
 #| warning: false
@@ -108,7 +114,7 @@ ggplot(sleep_data, aes(x = factor(stress_level), y = sleep_duration)) +
        title = "People with more stress sleep less") +
   theme_minimal()
 ```
-> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+> This plot tells us that there is a linear relationship between quantity of sleep (hours) and reported stress scores. Higher stress scores report lower hours of sleep, while lower stress scores report higher quantities of sleep.
 
 ```{r}
 #| warning: false
@@ -139,11 +145,29 @@ sleep_plot |>
 #| code-summary: Show BMI and sleep disorders code
 
 # BMI and sleep disorders plot
+sleep <- read_csv("data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
+  mutate(
+    `BMI Category` = if_else(`BMI Category` == "Normal Weight", "Normal", `BMI Category`),
+    `BMI Category` = factor(`BMI Category`, levels = c("Normal", "Overweight", "Obese")),
+    `Sleep Disorder` = factor(`Sleep Disorder`, levels = c("None", "Insomnia", "Sleep Apnea"))
+  )
 
-#get code from Beckett
+ggplot(sleep, aes(x = `BMI Category`, fill = `Sleep Disorder`)) +
+  geom_bar(position = "fill", width = 0.65) +
+  scale_y_continuous(labels = scales::percent) +
+  scale_fill_manual(values = c("None" = "#B8BEC6",
+                               "Insomnia" = "#4C78A8",
+                               "Sleep Apnea" = "#F58518")) +
+  labs(x = "BMI category", y = "Share of people", fill = NULL) +
+  theme_minimal(base_size = 15) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(),
+        axis.title = element_text(color = "#333333"),
+        axis.text = element_text(color = "#333333"),
+        plot.background = element_rect(fill = "#FAFAFA", color = NA))
 ```
 
-> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+> This plot showed us that sleep disorders are directly related to higher BMIs. People with higher BMIs, who are more overweight are more likely to posses either sleep apnea or insomnia. High BMIs are correlated with an assortment of health issues, many of which are cardiovascular or respitory.
 
 ```{r}
 #| warning: false
@@ -151,11 +175,45 @@ sleep_plot |>
 #| code-summary: Show stress and sleep disorders code
 
 # Stress and sleep disorders plot
+sleep <- read_csv("data/raw/Sleep_health_and_lifestyle_dataset.csv") |>
+  mutate(
+    `BMI Category` = if_else(`BMI Category` == "Normal Weight", "Normal", `BMI Category`),
+    `BMI Category` = factor(`BMI Category`, levels = c("Normal", "Overweight", "Obese")),
+    `Sleep Disorder` = factor(`Sleep Disorder`, levels = c("None", "Insomnia", "Sleep Apnea"))
+  )
 
-#get code from Beckett
+cols <- c("None" = "#B8BEC6", "Insomnia" = "#4C78A8", "Sleep Apnea" = "#F58518")
+
+th <- theme_minimal(base_size = 15) +
+  theme(panel.grid.minor = element_blank(),
+        panel.grid.major.x = element_blank(),
+        axis.title = element_text(color = "#333333"),
+        axis.text = element_text(color = "#333333"),
+        plot.background = element_rect(fill = "#FAFAFA", color = NA))
+
+ggplot(sleep, aes(x = `Sleep Disorder`, y = `Stress Level`, fill = `Sleep Disorder`)) +
+  geom_boxplot(
+    width = 0.55, alpha = 0.85,
+    color = "#1F2937", linewidth = 0.5,
+    fatten = 3,
+    outlier.shape = NA
+  ) +
+  geom_jitter(
+    width = 0.2, height = 0.15,
+    alpha = 0.3, size = 1.5, color = "black"
+  ) +
+  stat_summary(
+    fun = mean, geom = "point",
+    shape = 23, size = 4, fill = "white", color = "#1F2937", stroke = 0.8
+  ) +
+  scale_fill_manual(values = cols) +
+  scale_y_continuous(breaks = 3:8) +
+  labs(x = NULL, y = "Stress level (1-10)") +
+  th +
+  theme(legend.position = "none")
 ```
 
-> Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.
+> Our investigation of this plot showed us that there's relatively no correlation between sleep apnea/insomnia and stress levels. Although people with insomina expirienced a higher mean than people who have no sleeping disorder, 5.9 and 5.1 respectively.
 
 ```{r}
 #| warning: false
@@ -193,7 +251,7 @@ ggplot(sleep1, aes(y = `Sleep.efficiency`, x = Exercise.frequency, color = `Smok
     title = "Exercise Increases Sleep Efficiency",
   ) 
 ```
-```
+
 > This visualization shows how exercise frequency affects sleep efficiency for smokers and non smokers. A couple important takeaways are that the more you exercise the better you will sleep and that non smokers recieve much higher sleep effiency scores than smokers. Smokers who exercise relatively frequently can still have very poor sleep efficiency while non smokers with similar amounts of exercise are guaranteed better sleep. This plot examines two more common lifestyle that affect sleep. 
 
 
