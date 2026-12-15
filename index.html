@@ -498,14 +498,20 @@ cookieconsent.run({
 <span id="cb3-15"><a href="#cb3-15"></a>sleep2 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/raw/Sleep_Efficiency.csv"</span>)</span>
 <span id="cb3-16"><a href="#cb3-16"></a>sleep1 <span class="ot">&lt;-</span> sleep2 <span class="sc">|&gt;</span></span>
 <span id="cb3-17"><a href="#cb3-17"></a>    <span class="fu">select</span>(<span class="sc">-</span>ID, <span class="sc">-</span>Bedtime, <span class="sc">-</span><span class="st">'Wakeup.time'</span>)</span>
-<span id="cb3-18"><a href="#cb3-18"></a></span>
-<span id="cb3-19"><a href="#cb3-19"></a></span>
+<span id="cb3-18"><a href="#cb3-18"></a>sleep1 <span class="ot">&lt;-</span> sleep1 <span class="sc">|&gt;</span></span>
+<span id="cb3-19"><a href="#cb3-19"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Smoking Status</span><span class="st">`</span> <span class="ot">=</span> Smoking.status)</span>
 <span id="cb3-20"><a href="#cb3-20"></a></span>
-<span id="cb3-21"><a href="#cb3-21"></a>sleep_plot <span class="ot">&lt;-</span> sleep_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>person_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-21"><a href="#cb3-21"></a></span>
+<span id="cb3-22"><a href="#cb3-22"></a></span>
+<span id="cb3-23"><a href="#cb3-23"></a>sleep_plot <span class="ot">&lt;-</span> sleep_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>person_id)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 </section><section id="data-insights" class="level2"><h2 class="anchored" data-anchor-id="data-insights">Data Insights</h2>
-<div class="cell">
+<p><br>
+To view our video, presenting our data, see the following link: </p>
+<div class="quarto-video ratio ratio-16x9"><iframe data-external="1" src="https://www.youtube.com/embed/w8Vcv7xgDP0" title="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe></div>
+<br>
+To view the slides used in the presentation see the following: <embed src="docs/Presentation_slides.pdf" style="width:100.0%" height="800"><div class="cell">
 <details class="code-fold"><summary>Show correlation plot code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1"></a><span class="co"># Correlation Plot</span></span>
 <span id="cb4-2"><a href="#cb4-2"></a><span class="fu">plot_correlation</span>(sleep_plot, <span class="at">type =</span> <span class="st">"continuous"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
@@ -533,7 +539,7 @@ cookieconsent.run({
 </div>
 </div>
 <blockquote class="blockquote">
-<p>Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</p>
+<p>This plot tells us that there is a linear relationship between quantity of sleep (hours) and reported stress scores. Higher stress scores report lower hours of sleep, while lower stress scores report higher quantities of sleep.</p>
 </blockquote>
 <div class="cell">
 <details class="code-fold"><summary>Show stress and sleep quality code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1"></a><span class="co"># Stress and sleep quality plot</span></span>
@@ -562,33 +568,96 @@ cookieconsent.run({
 </blockquote>
 <div class="cell">
 <details class="code-fold"><summary>Show BMI and sleep disorders code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1"></a><span class="co"># BMI and sleep disorders plot</span></span>
-<span id="cb7-2"><a href="#cb7-2"></a></span>
-<span id="cb7-3"><a href="#cb7-3"></a><span class="co">#get code from Beckett</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<span id="cb7-2"><a href="#cb7-2"></a>sleep <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/raw/Sleep_health_and_lifestyle_dataset.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb7-3"><a href="#cb7-3"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb7-4"><a href="#cb7-4"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">if_else</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Normal Weight"</span>, <span class="st">"Normal"</span>, <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>),</span>
+<span id="cb7-5"><a href="#cb7-5"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Normal"</span>, <span class="st">"Overweight"</span>, <span class="st">"Obese"</span>)),</span>
+<span id="cb7-6"><a href="#cb7-6"></a>    <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"None"</span>, <span class="st">"Insomnia"</span>, <span class="st">"Sleep Apnea"</span>))</span>
+<span id="cb7-7"><a href="#cb7-7"></a>  )</span>
+<span id="cb7-8"><a href="#cb7-8"></a></span>
+<span id="cb7-9"><a href="#cb7-9"></a><span class="fu">ggplot</span>(sleep, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>, <span class="at">fill =</span> <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb7-10"><a href="#cb7-10"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb7-11"><a href="#cb7-11"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb7-12"><a href="#cb7-12"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"None"</span> <span class="ot">=</span> <span class="st">"#B8BEC6"</span>,</span>
+<span id="cb7-13"><a href="#cb7-13"></a>                               <span class="st">"Insomnia"</span> <span class="ot">=</span> <span class="st">"#4C78A8"</span>,</span>
+<span id="cb7-14"><a href="#cb7-14"></a>                               <span class="st">"Sleep Apnea"</span> <span class="ot">=</span> <span class="st">"#F58518"</span>)) <span class="sc">+</span></span>
+<span id="cb7-15"><a href="#cb7-15"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"BMI category"</span>, <span class="at">y =</span> <span class="st">"Share of people"</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb7-16"><a href="#cb7-16"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>) <span class="sc">+</span></span>
+<span id="cb7-17"><a href="#cb7-17"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb7-18"><a href="#cb7-18"></a>        <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb7-19"><a href="#cb7-19"></a>        <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb7-20"><a href="#cb7-20"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb7-21"><a href="#cb7-21"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#FAFAFA"</span>, <span class="at">color =</span> <span class="cn">NA</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
 </div>
 <blockquote class="blockquote">
-<p>Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</p>
+<p>This plot showed us that sleep disorders are directly related to higher BMIs. People with higher BMIs, who are more overweight are more likely to posses either sleep apnea or insomnia. High BMIs are correlated with an assortment of health issues, many of which are cardiovascular or respitory.</p>
 </blockquote>
 <div class="cell">
 <details class="code-fold"><summary>Show stress and sleep disorders code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1"></a><span class="co"># Stress and sleep disorders plot</span></span>
-<span id="cb8-2"><a href="#cb8-2"></a></span>
-<span id="cb8-3"><a href="#cb8-3"></a><span class="co">#get code from Beckett</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
+<span id="cb8-2"><a href="#cb8-2"></a>sleep <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/raw/Sleep_health_and_lifestyle_dataset.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb8-3"><a href="#cb8-3"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb8-4"><a href="#cb8-4"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">if_else</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Normal Weight"</span>, <span class="st">"Normal"</span>, <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>),</span>
+<span id="cb8-5"><a href="#cb8-5"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Normal"</span>, <span class="st">"Overweight"</span>, <span class="st">"Obese"</span>)),</span>
+<span id="cb8-6"><a href="#cb8-6"></a>    <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"None"</span>, <span class="st">"Insomnia"</span>, <span class="st">"Sleep Apnea"</span>))</span>
+<span id="cb8-7"><a href="#cb8-7"></a>  )</span>
+<span id="cb8-8"><a href="#cb8-8"></a></span>
+<span id="cb8-9"><a href="#cb8-9"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"None"</span> <span class="ot">=</span> <span class="st">"#B8BEC6"</span>, <span class="st">"Insomnia"</span> <span class="ot">=</span> <span class="st">"#4C78A8"</span>, <span class="st">"Sleep Apnea"</span> <span class="ot">=</span> <span class="st">"#F58518"</span>)</span>
+<span id="cb8-10"><a href="#cb8-10"></a></span>
+<span id="cb8-11"><a href="#cb8-11"></a>th <span class="ot">&lt;-</span> <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>) <span class="sc">+</span></span>
+<span id="cb8-12"><a href="#cb8-12"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb8-13"><a href="#cb8-13"></a>        <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb8-14"><a href="#cb8-14"></a>        <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb8-15"><a href="#cb8-15"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb8-16"><a href="#cb8-16"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#FAFAFA"</span>, <span class="at">color =</span> <span class="cn">NA</span>))</span>
+<span id="cb8-17"><a href="#cb8-17"></a></span>
+<span id="cb8-18"><a href="#cb8-18"></a><span class="fu">ggplot</span>(sleep, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Stress Level</span><span class="st">`</span>, <span class="at">fill =</span> <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb8-19"><a href="#cb8-19"></a>  <span class="fu">geom_boxplot</span>(</span>
+<span id="cb8-20"><a href="#cb8-20"></a>    <span class="at">width =</span> <span class="fl">0.55</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>,</span>
+<span id="cb8-21"><a href="#cb8-21"></a>    <span class="at">color =</span> <span class="st">"#1F2937"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>,</span>
+<span id="cb8-22"><a href="#cb8-22"></a>    <span class="at">fatten =</span> <span class="dv">3</span>,</span>
+<span id="cb8-23"><a href="#cb8-23"></a>    <span class="at">outlier.shape =</span> <span class="cn">NA</span></span>
+<span id="cb8-24"><a href="#cb8-24"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-25"><a href="#cb8-25"></a>  <span class="fu">geom_jitter</span>(</span>
+<span id="cb8-26"><a href="#cb8-26"></a>    <span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">height =</span> <span class="fl">0.15</span>,</span>
+<span id="cb8-27"><a href="#cb8-27"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>, <span class="at">color =</span> <span class="st">"black"</span></span>
+<span id="cb8-28"><a href="#cb8-28"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-29"><a href="#cb8-29"></a>  <span class="fu">stat_summary</span>(</span>
+<span id="cb8-30"><a href="#cb8-30"></a>    <span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>,</span>
+<span id="cb8-31"><a href="#cb8-31"></a>    <span class="at">shape =</span> <span class="dv">23</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"#1F2937"</span>, <span class="at">stroke =</span> <span class="fl">0.8</span></span>
+<span id="cb8-32"><a href="#cb8-32"></a>  ) <span class="sc">+</span></span>
+<span id="cb8-33"><a href="#cb8-33"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> cols) <span class="sc">+</span></span>
+<span id="cb8-34"><a href="#cb8-34"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">+</span></span>
+<span id="cb8-35"><a href="#cb8-35"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Stress level (1-10)"</span>) <span class="sc">+</span></span>
+<span id="cb8-36"><a href="#cb8-36"></a>  th <span class="sc">+</span></span>
+<span id="cb8-37"><a href="#cb8-37"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details><div class="cell-output-display">
+<div>
+<figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
 </div>
 <blockquote class="blockquote">
-<p>Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</p>
+<p>Our investigation of this plot showed us that there’s relatively no correlation between sleep apnea/insomnia and stress levels. Although people with insomina expirienced a higher mean than people who have no sleeping disorder, 5.9 and 5.1 respectively.</p>
 </blockquote>
 <div class="cell">
 <details class="code-fold"><summary>Show sleep efficiency and alcohol code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1"></a><span class="co"># Sleep efficiency and alcohol plot</span></span>
 <span id="cb9-2"><a href="#cb9-2"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Alcohol.consumption)) <span class="sc">+</span></span>
-<span id="cb9-3"><a href="#cb9-3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb9-4"><a href="#cb9-4"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb9-5"><a href="#cb9-5"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb9-6"><a href="#cb9-6"></a>  <span class="fu">labs</span>(</span>
-<span id="cb9-7"><a href="#cb9-7"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
-<span id="cb9-8"><a href="#cb9-8"></a>    <span class="at">x =</span> <span class="st">"Alcohol Consumption"</span></span>
-<span id="cb9-9"><a href="#cb9-9"></a>  ) <span class="sc">+</span></span>
-<span id="cb9-10"><a href="#cb9-10"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-3"><a href="#cb9-3"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span>  </span>
+<span id="cb9-4"><a href="#cb9-4"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb9-6"><a href="#cb9-6"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7"></a>  <span class="fu">labs</span>(</span>
+<span id="cb9-8"><a href="#cb9-8"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
+<span id="cb9-9"><a href="#cb9-9"></a>    <span class="at">x =</span> <span class="st">"Alcohol Consumption"</span>,</span>
+<span id="cb9-10"><a href="#cb9-10"></a>    <span class="at">title =</span> <span class="st">"Alcohol Consumption Decreases Sleep Efficiency"</span></span>
+<span id="cb9-11"><a href="#cb9-11"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
@@ -597,19 +666,20 @@ cookieconsent.run({
 </div>
 </div>
 <blockquote class="blockquote">
-<p>Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</p>
+<p>The primary relationship that we see in this plot is that subjects who consumed alcohol in the 24 hours prior to sleeping experienced worse sleep efficiency the more they drank. We can see a big cluster of subjects who consumed no alcohol and have a sleep efficiency of at least 80% with sleep efficiency steadily decreasing to about 65%. This plot shows how one common lifestyle factor affects our sleep and thus health.</p>
 </blockquote>
 <div class="cell">
 <details class="code-fold"><summary>Show sleep efficiency, exercise, and smoking code</summary><div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1"></a><span class="co"># Sleep efficiency, exercise, and smoking plot</span></span>
-<span id="cb10-2"><a href="#cb10-2"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Exercise.frequency, <span class="at">color =</span> Smoking.status)) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb10-5"><a href="#cb10-5"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb10-6"><a href="#cb10-6"></a>   <span class="fu">labs</span>(</span>
-<span id="cb10-7"><a href="#cb10-7"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
-<span id="cb10-8"><a href="#cb10-8"></a>    <span class="at">x =</span> <span class="st">"Exercise Frequency"</span></span>
-<span id="cb10-9"><a href="#cb10-9"></a>  ) <span class="sc">+</span></span>
-<span id="cb10-10"><a href="#cb10-10"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-2"><a href="#cb10-2"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Exercise.frequency, <span class="at">color =</span> <span class="st">`</span><span class="at">Smoking Status</span><span class="st">`</span>, <span class="at">fill =</span> <span class="st">`</span><span class="at">Smoking Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb10-3"><a href="#cb10-3"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb10-4"><a href="#cb10-4"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb10-5"><a href="#cb10-5"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb10-6"><a href="#cb10-6"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb10-7"><a href="#cb10-7"></a>  <span class="fu">labs</span>(</span>
+<span id="cb10-8"><a href="#cb10-8"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
+<span id="cb10-9"><a href="#cb10-9"></a>    <span class="at">x =</span> <span class="st">"Exercise Frequency"</span>,</span>
+<span id="cb10-10"><a href="#cb10-10"></a>    <span class="at">title =</span> <span class="st">"Exercise Increases Sleep Efficiency"</span>,</span>
+<span id="cb10-11"><a href="#cb10-11"></a>  ) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details><div class="cell-output-display">
 <div>
 <figure class="figure"><p><img src="index_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
@@ -618,7 +688,7 @@ cookieconsent.run({
 </div>
 </div>
 <blockquote class="blockquote">
-<p>Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</p>
+<p>This visualization shows how exercise frequency affects sleep efficiency for smokers and non smokers. A couple important takeaways are that the more you exercise the better you will sleep and that non smokers recieve much higher sleep effiency scores than smokers. Smokers who exercise relatively frequently can still have very poor sleep efficiency while non smokers with similar amounts of exercise are guaranteed better sleep. This plot examines two more common lifestyle that affect sleep.</p>
 </blockquote>
 </section><section id="conclusions-big-picture" class="level2"><h2 class="anchored" data-anchor-id="conclusions-big-picture">Conclusions / Big Picture</h2>
 <p>Across our analyses, stress was the most consistent factor in how people sleep: higher stress went along with shorter sleep (about two fewer hours between the lowest and highest stress groups) and with lower sleep quality (a correlation of about -0.9). Sleep disorders clustered at higher BMIs, and stress barely differed between disorder groups, so these appear to work through different routes. Alcohol was associated with lower sleep efficiency, and exercise with higher sleep efficiency. Together, this suggests that sleep is shaped by several everyday factors at once, with stress management the most promising place to start.</p>
@@ -1182,132 +1252,195 @@ cookieconsent.run({
 <span id="cb11-77"><a href="#cb11-77"></a>sleep2 <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data/raw/Sleep_Efficiency.csv"</span>)</span>
 <span id="cb11-78"><a href="#cb11-78"></a>sleep1 <span class="ot">&lt;-</span> sleep2 <span class="sc">|&gt;</span></span>
 <span id="cb11-79"><a href="#cb11-79"></a>    <span class="fu">select</span>(<span class="sc">-</span>ID, <span class="sc">-</span>Bedtime, <span class="sc">-</span><span class="st">'Wakeup.time'</span>)</span>
-<span id="cb11-80"><a href="#cb11-80"></a></span>
-<span id="cb11-81"><a href="#cb11-81"></a></span>
+<span id="cb11-80"><a href="#cb11-80"></a>sleep1 <span class="ot">&lt;-</span> sleep1 <span class="sc">|&gt;</span></span>
+<span id="cb11-81"><a href="#cb11-81"></a>  <span class="fu">rename</span>(<span class="st">`</span><span class="at">Smoking Status</span><span class="st">`</span> <span class="ot">=</span> Smoking.status)</span>
 <span id="cb11-82"><a href="#cb11-82"></a></span>
-<span id="cb11-83"><a href="#cb11-83"></a>sleep_plot <span class="ot">&lt;-</span> sleep_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>person_id)</span>
-<span id="cb11-84"><a href="#cb11-84"></a><span class="in">```</span></span>
-<span id="cb11-85"><a href="#cb11-85"></a></span>
-<span id="cb11-86"><a href="#cb11-86"></a></span>
-<span id="cb11-87"><a href="#cb11-87"></a><span class="fu">## Data Insights</span></span>
+<span id="cb11-83"><a href="#cb11-83"></a></span>
+<span id="cb11-84"><a href="#cb11-84"></a></span>
+<span id="cb11-85"><a href="#cb11-85"></a>sleep_plot <span class="ot">&lt;-</span> sleep_data <span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">-</span>person_id)</span>
+<span id="cb11-86"><a href="#cb11-86"></a><span class="in">```</span></span>
+<span id="cb11-87"><a href="#cb11-87"></a></span>
 <span id="cb11-88"><a href="#cb11-88"></a></span>
-<span id="cb11-91"><a href="#cb11-91"></a><span class="in">```{r}</span></span>
-<span id="cb11-92"><a href="#cb11-92"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-93"><a href="#cb11-93"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-94"><a href="#cb11-94"></a><span class="co">#| code-summary: Show correlation plot code</span></span>
-<span id="cb11-95"><a href="#cb11-95"></a></span>
-<span id="cb11-96"><a href="#cb11-96"></a><span class="co"># Correlation Plot</span></span>
-<span id="cb11-97"><a href="#cb11-97"></a><span class="fu">plot_correlation</span>(sleep_plot, <span class="at">type =</span> <span class="st">"continuous"</span>)</span>
-<span id="cb11-98"><a href="#cb11-98"></a><span class="in">```</span></span>
-<span id="cb11-99"><a href="#cb11-99"></a><span class="at">&gt; We started by making a correlation plot to examine which variables, if any, were related. We found that the most notable relationships were between stress level and quality of sleep (a correlation on -0.9) and between quality of sleep and sleep duration (a correlation of 0.88) which intuitively makes a lot of sense. This gave us an idea of what area we wanted to explore more next: stress.</span></span>
-<span id="cb11-100"><a href="#cb11-100"></a></span>
-<span id="cb11-103"><a href="#cb11-103"></a><span class="in">```{r}</span></span>
-<span id="cb11-104"><a href="#cb11-104"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-105"><a href="#cb11-105"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-106"><a href="#cb11-106"></a><span class="co">#| code-summary: Show stress and sleep duration code</span></span>
-<span id="cb11-107"><a href="#cb11-107"></a></span>
-<span id="cb11-108"><a href="#cb11-108"></a><span class="co"># Stress and sleep duration plot</span></span>
-<span id="cb11-109"><a href="#cb11-109"></a><span class="fu">ggplot</span>(sleep_data, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(stress_level), <span class="at">y =</span> sleep_duration)) <span class="sc">+</span></span>
-<span id="cb11-110"><a href="#cb11-110"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
-<span id="cb11-111"><a href="#cb11-111"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Stress level"</span>, <span class="at">y =</span> <span class="st">"Sleep duration (hours)"</span>,</span>
-<span id="cb11-112"><a href="#cb11-112"></a>       <span class="at">title =</span> <span class="st">"People with more stress sleep less"</span>) <span class="sc">+</span></span>
-<span id="cb11-113"><a href="#cb11-113"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb11-114"><a href="#cb11-114"></a><span class="in">```</span></span>
-<span id="cb11-115"><a href="#cb11-115"></a><span class="at">&gt; Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</span></span>
-<span id="cb11-116"><a href="#cb11-116"></a></span>
-<span id="cb11-119"><a href="#cb11-119"></a><span class="in">```{r}</span></span>
-<span id="cb11-120"><a href="#cb11-120"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-121"><a href="#cb11-121"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-122"><a href="#cb11-122"></a><span class="co">#| code-summary: Show stress and sleep quality code</span></span>
-<span id="cb11-123"><a href="#cb11-123"></a></span>
-<span id="cb11-124"><a href="#cb11-124"></a><span class="co"># Stress and sleep quality plot</span></span>
-<span id="cb11-125"><a href="#cb11-125"></a>sleep_plot <span class="sc">|&gt;</span></span>
-<span id="cb11-126"><a href="#cb11-126"></a>  <span class="fu">count</span>(stress_level, quality_of_sleep) <span class="sc">|&gt;</span></span>
-<span id="cb11-127"><a href="#cb11-127"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(stress_level), <span class="at">y =</span> <span class="fu">factor</span>(quality_of_sleep), <span class="at">fill =</span> n)) <span class="sc">+</span></span>
-<span id="cb11-128"><a href="#cb11-128"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb11-129"><a href="#cb11-129"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> </span>
-<span id="cb11-130"><a href="#cb11-130"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"#f0f0f0"</span>, <span class="at">high =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
-<span id="cb11-131"><a href="#cb11-131"></a>  <span class="fu">labs</span>(</span>
-<span id="cb11-132"><a href="#cb11-132"></a>    <span class="at">x =</span> <span class="st">"Stress Level"</span>, </span>
-<span id="cb11-133"><a href="#cb11-133"></a>    <span class="at">y =</span> <span class="st">"Quality of Sleep"</span>, </span>
-<span id="cb11-134"><a href="#cb11-134"></a>    <span class="at">fill =</span> <span class="st">"Count"</span>,</span>
-<span id="cb11-135"><a href="#cb11-135"></a>    <span class="at">title =</span> <span class="st">"Distribution of Sleep Quality by Stress Level"</span></span>
-<span id="cb11-136"><a href="#cb11-136"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-137"><a href="#cb11-137"></a>  <span class="fu">theme_minimal</span>()</span>
-<span id="cb11-138"><a href="#cb11-138"></a><span class="in">```</span></span>
-<span id="cb11-139"><a href="#cb11-139"></a></span>
-<span id="cb11-140"><a href="#cb11-140"></a><span class="at">&gt; This plot shows how quality of sleep varies with stress level. The most important thing to notice from this plot is the general trend that as stress levels increase, participants report a lower quality of sleep. The specific number of participants that report each combination is less relevant. This confirms what we already suspected. As we saw in the correlation plot, and confirmed in the previous boxplot, stress and sleep quality have a strong negative relationship. Because we also observed a relationship between sleep quality and duration in the correlation plot, this plot brings it all together and shows how sleep quality and stress level are also negatively related.</span></span>
-<span id="cb11-141"><a href="#cb11-141"></a></span>
-<span id="cb11-144"><a href="#cb11-144"></a><span class="in">```{r}</span></span>
-<span id="cb11-145"><a href="#cb11-145"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-146"><a href="#cb11-146"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-147"><a href="#cb11-147"></a><span class="co">#| code-summary: Show BMI and sleep disorders code</span></span>
-<span id="cb11-148"><a href="#cb11-148"></a></span>
-<span id="cb11-149"><a href="#cb11-149"></a><span class="co"># BMI and sleep disorders plot</span></span>
-<span id="cb11-150"><a href="#cb11-150"></a></span>
-<span id="cb11-151"><a href="#cb11-151"></a><span class="co">#get code from Beckett</span></span>
-<span id="cb11-152"><a href="#cb11-152"></a><span class="in">```</span></span>
-<span id="cb11-153"><a href="#cb11-153"></a></span>
-<span id="cb11-154"><a href="#cb11-154"></a><span class="at">&gt; Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</span></span>
-<span id="cb11-155"><a href="#cb11-155"></a></span>
-<span id="cb11-158"><a href="#cb11-158"></a><span class="in">```{r}</span></span>
-<span id="cb11-159"><a href="#cb11-159"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-160"><a href="#cb11-160"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-161"><a href="#cb11-161"></a><span class="co">#| code-summary: Show stress and sleep disorders code</span></span>
-<span id="cb11-162"><a href="#cb11-162"></a></span>
-<span id="cb11-163"><a href="#cb11-163"></a><span class="co"># Stress and sleep disorders plot</span></span>
+<span id="cb11-89"><a href="#cb11-89"></a><span class="fu">## Data Insights</span></span>
+<span id="cb11-90"><a href="#cb11-90"></a>\</span>
+<span id="cb11-91"><a href="#cb11-91"></a>To view our video, presenting our data, see the following link:</span>
+<span id="cb11-92"><a href="#cb11-92"></a>{{&lt; video https://youtu.be/w8Vcv7xgDP0 &gt;}}</span>
+<span id="cb11-93"><a href="#cb11-93"></a>\</span>
+<span id="cb11-94"><a href="#cb11-94"></a>To view the slides used in the presentation see the following: </span>
+<span id="cb11-95"><a href="#cb11-95"></a><span class="al">![Presentation_Slides](docs/Presentation_slides.pdf)</span>{width=100% height=800}</span>
+<span id="cb11-96"><a href="#cb11-96"></a></span>
+<span id="cb11-99"><a href="#cb11-99"></a><span class="in">```{r}</span></span>
+<span id="cb11-100"><a href="#cb11-100"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-101"><a href="#cb11-101"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-102"><a href="#cb11-102"></a><span class="co">#| code-summary: Show correlation plot code</span></span>
+<span id="cb11-103"><a href="#cb11-103"></a></span>
+<span id="cb11-104"><a href="#cb11-104"></a><span class="co"># Correlation Plot</span></span>
+<span id="cb11-105"><a href="#cb11-105"></a><span class="fu">plot_correlation</span>(sleep_plot, <span class="at">type =</span> <span class="st">"continuous"</span>)</span>
+<span id="cb11-106"><a href="#cb11-106"></a><span class="in">```</span></span>
+<span id="cb11-107"><a href="#cb11-107"></a><span class="at">&gt; We started by making a correlation plot to examine which variables, if any, were related. We found that the most notable relationships were between stress level and quality of sleep (a correlation on -0.9) and between quality of sleep and sleep duration (a correlation of 0.88) which intuitively makes a lot of sense. This gave us an idea of what area we wanted to explore more next: stress.</span></span>
+<span id="cb11-108"><a href="#cb11-108"></a></span>
+<span id="cb11-111"><a href="#cb11-111"></a><span class="in">```{r}</span></span>
+<span id="cb11-112"><a href="#cb11-112"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-113"><a href="#cb11-113"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-114"><a href="#cb11-114"></a><span class="co">#| code-summary: Show stress and sleep duration code</span></span>
+<span id="cb11-115"><a href="#cb11-115"></a></span>
+<span id="cb11-116"><a href="#cb11-116"></a><span class="co"># Stress and sleep duration plot</span></span>
+<span id="cb11-117"><a href="#cb11-117"></a><span class="fu">ggplot</span>(sleep_data, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(stress_level), <span class="at">y =</span> sleep_duration)) <span class="sc">+</span></span>
+<span id="cb11-118"><a href="#cb11-118"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"lightblue"</span>) <span class="sc">+</span></span>
+<span id="cb11-119"><a href="#cb11-119"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Stress level"</span>, <span class="at">y =</span> <span class="st">"Sleep duration (hours)"</span>,</span>
+<span id="cb11-120"><a href="#cb11-120"></a>       <span class="at">title =</span> <span class="st">"People with more stress sleep less"</span>) <span class="sc">+</span></span>
+<span id="cb11-121"><a href="#cb11-121"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb11-122"><a href="#cb11-122"></a><span class="in">```</span></span>
+<span id="cb11-123"><a href="#cb11-123"></a><span class="at">&gt; This plot tells us that there is a linear relationship between quantity of sleep (hours) and reported stress scores. Higher stress scores report lower hours of sleep, while lower stress scores report higher quantities of sleep.</span></span>
+<span id="cb11-124"><a href="#cb11-124"></a></span>
+<span id="cb11-127"><a href="#cb11-127"></a><span class="in">```{r}</span></span>
+<span id="cb11-128"><a href="#cb11-128"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-129"><a href="#cb11-129"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-130"><a href="#cb11-130"></a><span class="co">#| code-summary: Show stress and sleep quality code</span></span>
+<span id="cb11-131"><a href="#cb11-131"></a></span>
+<span id="cb11-132"><a href="#cb11-132"></a><span class="co"># Stress and sleep quality plot</span></span>
+<span id="cb11-133"><a href="#cb11-133"></a>sleep_plot <span class="sc">|&gt;</span></span>
+<span id="cb11-134"><a href="#cb11-134"></a>  <span class="fu">count</span>(stress_level, quality_of_sleep) <span class="sc">|&gt;</span></span>
+<span id="cb11-135"><a href="#cb11-135"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">factor</span>(stress_level), <span class="at">y =</span> <span class="fu">factor</span>(quality_of_sleep), <span class="at">fill =</span> n)) <span class="sc">+</span></span>
+<span id="cb11-136"><a href="#cb11-136"></a>  <span class="fu">geom_tile</span>(<span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb11-137"><a href="#cb11-137"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> n), <span class="at">color =</span> <span class="st">"black"</span>, <span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span> </span>
+<span id="cb11-138"><a href="#cb11-138"></a>  <span class="fu">scale_fill_gradient</span>(<span class="at">low =</span> <span class="st">"#f0f0f0"</span>, <span class="at">high =</span> <span class="st">"#2c7fb8"</span>) <span class="sc">+</span></span>
+<span id="cb11-139"><a href="#cb11-139"></a>  <span class="fu">labs</span>(</span>
+<span id="cb11-140"><a href="#cb11-140"></a>    <span class="at">x =</span> <span class="st">"Stress Level"</span>, </span>
+<span id="cb11-141"><a href="#cb11-141"></a>    <span class="at">y =</span> <span class="st">"Quality of Sleep"</span>, </span>
+<span id="cb11-142"><a href="#cb11-142"></a>    <span class="at">fill =</span> <span class="st">"Count"</span>,</span>
+<span id="cb11-143"><a href="#cb11-143"></a>    <span class="at">title =</span> <span class="st">"Distribution of Sleep Quality by Stress Level"</span></span>
+<span id="cb11-144"><a href="#cb11-144"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-145"><a href="#cb11-145"></a>  <span class="fu">theme_minimal</span>()</span>
+<span id="cb11-146"><a href="#cb11-146"></a><span class="in">```</span></span>
+<span id="cb11-147"><a href="#cb11-147"></a></span>
+<span id="cb11-148"><a href="#cb11-148"></a><span class="at">&gt; This plot shows how quality of sleep varies with stress level. The most important thing to notice from this plot is the general trend that as stress levels increase, participants report a lower quality of sleep. The specific number of participants that report each combination is less relevant. This confirms what we already suspected. As we saw in the correlation plot, and confirmed in the previous boxplot, stress and sleep quality have a strong negative relationship. Because we also observed a relationship between sleep quality and duration in the correlation plot, this plot brings it all together and shows how sleep quality and stress level are also negatively related.</span></span>
+<span id="cb11-149"><a href="#cb11-149"></a></span>
+<span id="cb11-152"><a href="#cb11-152"></a><span class="in">```{r}</span></span>
+<span id="cb11-153"><a href="#cb11-153"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-154"><a href="#cb11-154"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-155"><a href="#cb11-155"></a><span class="co">#| code-summary: Show BMI and sleep disorders code</span></span>
+<span id="cb11-156"><a href="#cb11-156"></a></span>
+<span id="cb11-157"><a href="#cb11-157"></a><span class="co"># BMI and sleep disorders plot</span></span>
+<span id="cb11-158"><a href="#cb11-158"></a>sleep <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/raw/Sleep_health_and_lifestyle_dataset.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-159"><a href="#cb11-159"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-160"><a href="#cb11-160"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">if_else</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Normal Weight"</span>, <span class="st">"Normal"</span>, <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>),</span>
+<span id="cb11-161"><a href="#cb11-161"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Normal"</span>, <span class="st">"Overweight"</span>, <span class="st">"Obese"</span>)),</span>
+<span id="cb11-162"><a href="#cb11-162"></a>    <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"None"</span>, <span class="st">"Insomnia"</span>, <span class="st">"Sleep Apnea"</span>))</span>
+<span id="cb11-163"><a href="#cb11-163"></a>  )</span>
 <span id="cb11-164"><a href="#cb11-164"></a></span>
-<span id="cb11-165"><a href="#cb11-165"></a><span class="co">#get code from Beckett</span></span>
-<span id="cb11-166"><a href="#cb11-166"></a><span class="in">```</span></span>
-<span id="cb11-167"><a href="#cb11-167"></a></span>
-<span id="cb11-168"><a href="#cb11-168"></a><span class="at">&gt; Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</span></span>
-<span id="cb11-169"><a href="#cb11-169"></a></span>
-<span id="cb11-172"><a href="#cb11-172"></a><span class="in">```{r}</span></span>
-<span id="cb11-173"><a href="#cb11-173"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-174"><a href="#cb11-174"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-175"><a href="#cb11-175"></a><span class="co">#| code-summary: Show sleep efficiency and alcohol code</span></span>
-<span id="cb11-176"><a href="#cb11-176"></a></span>
-<span id="cb11-177"><a href="#cb11-177"></a><span class="co"># Sleep efficiency and alcohol plot</span></span>
-<span id="cb11-178"><a href="#cb11-178"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Alcohol.consumption)) <span class="sc">+</span></span>
-<span id="cb11-179"><a href="#cb11-179"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb11-180"><a href="#cb11-180"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb11-181"><a href="#cb11-181"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb11-182"><a href="#cb11-182"></a>  <span class="fu">labs</span>(</span>
-<span id="cb11-183"><a href="#cb11-183"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
-<span id="cb11-184"><a href="#cb11-184"></a>    <span class="at">x =</span> <span class="st">"Alcohol Consumption"</span></span>
-<span id="cb11-185"><a href="#cb11-185"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-186"><a href="#cb11-186"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb11-187"><a href="#cb11-187"></a><span class="in">```</span></span>
-<span id="cb11-188"><a href="#cb11-188"></a><span class="at">&gt; Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</span></span>
-<span id="cb11-189"><a href="#cb11-189"></a></span>
-<span id="cb11-192"><a href="#cb11-192"></a><span class="in">```{r}</span></span>
-<span id="cb11-193"><a href="#cb11-193"></a><span class="co">#| warning: false</span></span>
-<span id="cb11-194"><a href="#cb11-194"></a><span class="co">#| code-fold: true</span></span>
-<span id="cb11-195"><a href="#cb11-195"></a><span class="co">#| code-summary: Show sleep efficiency, exercise, and smoking code</span></span>
+<span id="cb11-165"><a href="#cb11-165"></a><span class="fu">ggplot</span>(sleep, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>, <span class="at">fill =</span> <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb11-166"><a href="#cb11-166"></a>  <span class="fu">geom_bar</span>(<span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.65</span>) <span class="sc">+</span></span>
+<span id="cb11-167"><a href="#cb11-167"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">labels =</span> scales<span class="sc">::</span>percent) <span class="sc">+</span></span>
+<span id="cb11-168"><a href="#cb11-168"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(<span class="st">"None"</span> <span class="ot">=</span> <span class="st">"#B8BEC6"</span>,</span>
+<span id="cb11-169"><a href="#cb11-169"></a>                               <span class="st">"Insomnia"</span> <span class="ot">=</span> <span class="st">"#4C78A8"</span>,</span>
+<span id="cb11-170"><a href="#cb11-170"></a>                               <span class="st">"Sleep Apnea"</span> <span class="ot">=</span> <span class="st">"#F58518"</span>)) <span class="sc">+</span></span>
+<span id="cb11-171"><a href="#cb11-171"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"BMI category"</span>, <span class="at">y =</span> <span class="st">"Share of people"</span>, <span class="at">fill =</span> <span class="cn">NULL</span>) <span class="sc">+</span></span>
+<span id="cb11-172"><a href="#cb11-172"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>) <span class="sc">+</span></span>
+<span id="cb11-173"><a href="#cb11-173"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb11-174"><a href="#cb11-174"></a>        <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb11-175"><a href="#cb11-175"></a>        <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb11-176"><a href="#cb11-176"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb11-177"><a href="#cb11-177"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#FAFAFA"</span>, <span class="at">color =</span> <span class="cn">NA</span>))</span>
+<span id="cb11-178"><a href="#cb11-178"></a><span class="in">```</span></span>
+<span id="cb11-179"><a href="#cb11-179"></a></span>
+<span id="cb11-180"><a href="#cb11-180"></a><span class="at">&gt; This plot showed us that sleep disorders are directly related to higher BMIs. People with higher BMIs, who are more overweight are more likely to posses either sleep apnea or insomnia. High BMIs are correlated with an assortment of health issues, many of which are cardiovascular or respitory.</span></span>
+<span id="cb11-181"><a href="#cb11-181"></a></span>
+<span id="cb11-184"><a href="#cb11-184"></a><span class="in">```{r}</span></span>
+<span id="cb11-185"><a href="#cb11-185"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-186"><a href="#cb11-186"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-187"><a href="#cb11-187"></a><span class="co">#| code-summary: Show stress and sleep disorders code</span></span>
+<span id="cb11-188"><a href="#cb11-188"></a></span>
+<span id="cb11-189"><a href="#cb11-189"></a><span class="co"># Stress and sleep disorders plot</span></span>
+<span id="cb11-190"><a href="#cb11-190"></a>sleep <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">"data/raw/Sleep_health_and_lifestyle_dataset.csv"</span>) <span class="sc">|&gt;</span></span>
+<span id="cb11-191"><a href="#cb11-191"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb11-192"><a href="#cb11-192"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">if_else</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="sc">==</span> <span class="st">"Normal Weight"</span>, <span class="st">"Normal"</span>, <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>),</span>
+<span id="cb11-193"><a href="#cb11-193"></a>    <span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">BMI Category</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Normal"</span>, <span class="st">"Overweight"</span>, <span class="st">"Obese"</span>)),</span>
+<span id="cb11-194"><a href="#cb11-194"></a>    <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span> <span class="ot">=</span> <span class="fu">factor</span>(<span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>, <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"None"</span>, <span class="st">"Insomnia"</span>, <span class="st">"Sleep Apnea"</span>))</span>
+<span id="cb11-195"><a href="#cb11-195"></a>  )</span>
 <span id="cb11-196"><a href="#cb11-196"></a></span>
-<span id="cb11-197"><a href="#cb11-197"></a><span class="co"># Sleep efficiency, exercise, and smoking plot</span></span>
-<span id="cb11-198"><a href="#cb11-198"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Exercise.frequency, <span class="at">color =</span> Smoking.status)) <span class="sc">+</span></span>
-<span id="cb11-199"><a href="#cb11-199"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span></span>
-<span id="cb11-200"><a href="#cb11-200"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb11-201"><a href="#cb11-201"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>) <span class="sc">+</span></span>
-<span id="cb11-202"><a href="#cb11-202"></a>   <span class="fu">labs</span>(</span>
-<span id="cb11-203"><a href="#cb11-203"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
-<span id="cb11-204"><a href="#cb11-204"></a>    <span class="at">x =</span> <span class="st">"Exercise Frequency"</span></span>
-<span id="cb11-205"><a href="#cb11-205"></a>  ) <span class="sc">+</span></span>
-<span id="cb11-206"><a href="#cb11-206"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>)</span>
-<span id="cb11-207"><a href="#cb11-207"></a><span class="in">```</span></span>
-<span id="cb11-208"><a href="#cb11-208"></a><span class="at">&gt; Explain what we learned from the plot (its notable features), what it made us think about, how it contributes to our data story as a whole.</span></span>
-<span id="cb11-209"><a href="#cb11-209"></a></span>
-<span id="cb11-210"><a href="#cb11-210"></a></span>
-<span id="cb11-211"><a href="#cb11-211"></a><span class="fu">## Conclusions / Big Picture</span></span>
-<span id="cb11-212"><a href="#cb11-212"></a></span>
-<span id="cb11-213"><a href="#cb11-213"></a>Across our analyses, stress was the most consistent factor in how people sleep: higher stress went along with shorter sleep (about two fewer hours between the lowest and highest stress groups) and with lower sleep quality (a correlation of about -0.9). Sleep disorders clustered at higher BMIs, and stress barely differed between disorder groups, so these appear to work through different routes. Alcohol was associated with lower sleep efficiency, and exercise with higher sleep efficiency. Together, this suggests that sleep is shaped by several everyday factors at once, with stress management the most promising place to start.</span>
-<span id="cb11-214"><a href="#cb11-214"></a></span>
-<span id="cb11-215"><a href="#cb11-215"></a><span class="fu">## Limitations and Future Work</span></span>
-<span id="cb11-216"><a href="#cb11-216"></a></span>
-<span id="cb11-217"><a href="#cb11-217"></a>**Limitations** Most variables are self-reported and use relative 1-10 scales, which makes them imprecise and hard to compare. Participants were volunteers, so they may not represent the wider population. We also looked at only one or two variables at a time, without accounting for other factors.</span>
-<span id="cb11-218"><a href="#cb11-218"></a></span>
-<span id="cb11-219"><a href="#cb11-219"></a>**Future Work** A regression model including stress, exercise, alcohol, BMI, and smoking together would show which factors still matter once the others are controlled for. Objective data, such as from wearable sleep trackers, and a larger, more diverse sample would also strengthen the findings.</span>
+<span id="cb11-197"><a href="#cb11-197"></a>cols <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"None"</span> <span class="ot">=</span> <span class="st">"#B8BEC6"</span>, <span class="st">"Insomnia"</span> <span class="ot">=</span> <span class="st">"#4C78A8"</span>, <span class="st">"Sleep Apnea"</span> <span class="ot">=</span> <span class="st">"#F58518"</span>)</span>
+<span id="cb11-198"><a href="#cb11-198"></a></span>
+<span id="cb11-199"><a href="#cb11-199"></a>th <span class="ot">&lt;-</span> <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">15</span>) <span class="sc">+</span></span>
+<span id="cb11-200"><a href="#cb11-200"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb11-201"><a href="#cb11-201"></a>        <span class="at">panel.grid.major.x =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb11-202"><a href="#cb11-202"></a>        <span class="at">axis.title =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb11-203"><a href="#cb11-203"></a>        <span class="at">axis.text =</span> <span class="fu">element_text</span>(<span class="at">color =</span> <span class="st">"#333333"</span>),</span>
+<span id="cb11-204"><a href="#cb11-204"></a>        <span class="at">plot.background =</span> <span class="fu">element_rect</span>(<span class="at">fill =</span> <span class="st">"#FAFAFA"</span>, <span class="at">color =</span> <span class="cn">NA</span>))</span>
+<span id="cb11-205"><a href="#cb11-205"></a></span>
+<span id="cb11-206"><a href="#cb11-206"></a><span class="fu">ggplot</span>(sleep, <span class="fu">aes</span>(<span class="at">x =</span> <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>, <span class="at">y =</span> <span class="st">`</span><span class="at">Stress Level</span><span class="st">`</span>, <span class="at">fill =</span> <span class="st">`</span><span class="at">Sleep Disorder</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb11-207"><a href="#cb11-207"></a>  <span class="fu">geom_boxplot</span>(</span>
+<span id="cb11-208"><a href="#cb11-208"></a>    <span class="at">width =</span> <span class="fl">0.55</span>, <span class="at">alpha =</span> <span class="fl">0.85</span>,</span>
+<span id="cb11-209"><a href="#cb11-209"></a>    <span class="at">color =</span> <span class="st">"#1F2937"</span>, <span class="at">linewidth =</span> <span class="fl">0.5</span>,</span>
+<span id="cb11-210"><a href="#cb11-210"></a>    <span class="at">fatten =</span> <span class="dv">3</span>,</span>
+<span id="cb11-211"><a href="#cb11-211"></a>    <span class="at">outlier.shape =</span> <span class="cn">NA</span></span>
+<span id="cb11-212"><a href="#cb11-212"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-213"><a href="#cb11-213"></a>  <span class="fu">geom_jitter</span>(</span>
+<span id="cb11-214"><a href="#cb11-214"></a>    <span class="at">width =</span> <span class="fl">0.2</span>, <span class="at">height =</span> <span class="fl">0.15</span>,</span>
+<span id="cb11-215"><a href="#cb11-215"></a>    <span class="at">alpha =</span> <span class="fl">0.3</span>, <span class="at">size =</span> <span class="fl">1.5</span>, <span class="at">color =</span> <span class="st">"black"</span></span>
+<span id="cb11-216"><a href="#cb11-216"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-217"><a href="#cb11-217"></a>  <span class="fu">stat_summary</span>(</span>
+<span id="cb11-218"><a href="#cb11-218"></a>    <span class="at">fun =</span> mean, <span class="at">geom =</span> <span class="st">"point"</span>,</span>
+<span id="cb11-219"><a href="#cb11-219"></a>    <span class="at">shape =</span> <span class="dv">23</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">fill =</span> <span class="st">"white"</span>, <span class="at">color =</span> <span class="st">"#1F2937"</span>, <span class="at">stroke =</span> <span class="fl">0.8</span></span>
+<span id="cb11-220"><a href="#cb11-220"></a>  ) <span class="sc">+</span></span>
+<span id="cb11-221"><a href="#cb11-221"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> cols) <span class="sc">+</span></span>
+<span id="cb11-222"><a href="#cb11-222"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">8</span>) <span class="sc">+</span></span>
+<span id="cb11-223"><a href="#cb11-223"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Stress level (1-10)"</span>) <span class="sc">+</span></span>
+<span id="cb11-224"><a href="#cb11-224"></a>  th <span class="sc">+</span></span>
+<span id="cb11-225"><a href="#cb11-225"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"none"</span>)</span>
+<span id="cb11-226"><a href="#cb11-226"></a><span class="in">```</span></span>
+<span id="cb11-227"><a href="#cb11-227"></a></span>
+<span id="cb11-228"><a href="#cb11-228"></a><span class="at">&gt; Our investigation of this plot showed us that there's relatively no correlation between sleep apnea/insomnia and stress levels. Although people with insomina expirienced a higher mean than people who have no sleeping disorder, 5.9 and 5.1 respectively.</span></span>
+<span id="cb11-229"><a href="#cb11-229"></a></span>
+<span id="cb11-232"><a href="#cb11-232"></a><span class="in">```{r}</span></span>
+<span id="cb11-233"><a href="#cb11-233"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-234"><a href="#cb11-234"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-235"><a href="#cb11-235"></a><span class="co">#| code-summary: Show sleep efficiency and alcohol code</span></span>
+<span id="cb11-236"><a href="#cb11-236"></a></span>
+<span id="cb11-237"><a href="#cb11-237"></a><span class="co"># Sleep efficiency and alcohol plot</span></span>
+<span id="cb11-238"><a href="#cb11-238"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Alcohol.consumption)) <span class="sc">+</span></span>
+<span id="cb11-239"><a href="#cb11-239"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> <span class="fl">0.4</span>) <span class="sc">+</span>  </span>
+<span id="cb11-240"><a href="#cb11-240"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>, <span class="at">se =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb11-241"><a href="#cb11-241"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb11-242"><a href="#cb11-242"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb11-243"><a href="#cb11-243"></a>  <span class="fu">labs</span>(</span>
+<span id="cb11-244"><a href="#cb11-244"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
+<span id="cb11-245"><a href="#cb11-245"></a>    <span class="at">x =</span> <span class="st">"Alcohol Consumption"</span>,</span>
+<span id="cb11-246"><a href="#cb11-246"></a>    <span class="at">title =</span> <span class="st">"Alcohol Consumption Decreases Sleep Efficiency"</span></span>
+<span id="cb11-247"><a href="#cb11-247"></a>  ) </span>
+<span id="cb11-248"><a href="#cb11-248"></a><span class="in">```</span></span>
+<span id="cb11-249"><a href="#cb11-249"></a><span class="at">&gt; The primary relationship that we see in this plot is that subjects who consumed alcohol in the 24 hours prior to sleeping experienced worse sleep efficiency the more they drank. We can see a big cluster of subjects who consumed no alcohol and have a sleep efficiency of at least 80% with sleep efficiency steadily decreasing to about 65%. This plot shows how one common lifestyle factor affects our sleep and thus health.</span></span>
+<span id="cb11-250"><a href="#cb11-250"></a></span>
+<span id="cb11-253"><a href="#cb11-253"></a><span class="in">```{r}</span></span>
+<span id="cb11-254"><a href="#cb11-254"></a><span class="co">#| warning: false</span></span>
+<span id="cb11-255"><a href="#cb11-255"></a><span class="co">#| code-fold: true</span></span>
+<span id="cb11-256"><a href="#cb11-256"></a><span class="co">#| code-summary: Show sleep efficiency, exercise, and smoking code</span></span>
+<span id="cb11-257"><a href="#cb11-257"></a></span>
+<span id="cb11-258"><a href="#cb11-258"></a><span class="co"># Sleep efficiency, exercise, and smoking plot</span></span>
+<span id="cb11-259"><a href="#cb11-259"></a><span class="fu">ggplot</span>(sleep1, <span class="fu">aes</span>(<span class="at">y =</span> <span class="st">`</span><span class="at">Sleep.efficiency</span><span class="st">`</span>, <span class="at">x =</span> Exercise.frequency, <span class="at">color =</span> <span class="st">`</span><span class="at">Smoking Status</span><span class="st">`</span>, <span class="at">fill =</span> <span class="st">`</span><span class="at">Smoking Status</span><span class="st">`</span>)) <span class="sc">+</span></span>
+<span id="cb11-260"><a href="#cb11-260"></a>  <span class="fu">geom_jitter</span>(<span class="at">width =</span> <span class="fl">0.15</span>, <span class="at">height =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">2</span>, <span class="at">alpha =</span> .<span class="dv">5</span>) <span class="sc">+</span></span>
+<span id="cb11-261"><a href="#cb11-261"></a>  <span class="fu">geom_smooth</span>(<span class="at">method =</span> <span class="st">"lm"</span>) <span class="sc">+</span></span>
+<span id="cb11-262"><a href="#cb11-262"></a>  <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb11-263"><a href="#cb11-263"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span></span>
+<span id="cb11-264"><a href="#cb11-264"></a>  <span class="fu">labs</span>(</span>
+<span id="cb11-265"><a href="#cb11-265"></a>    <span class="at">y =</span> <span class="st">"Sleep Efficiency"</span>,</span>
+<span id="cb11-266"><a href="#cb11-266"></a>    <span class="at">x =</span> <span class="st">"Exercise Frequency"</span>,</span>
+<span id="cb11-267"><a href="#cb11-267"></a>    <span class="at">title =</span> <span class="st">"Exercise Increases Sleep Efficiency"</span>,</span>
+<span id="cb11-268"><a href="#cb11-268"></a>  ) </span>
+<span id="cb11-269"><a href="#cb11-269"></a><span class="in">```</span></span>
+<span id="cb11-270"><a href="#cb11-270"></a></span>
+<span id="cb11-271"><a href="#cb11-271"></a><span class="at">&gt; This visualization shows how exercise frequency affects sleep efficiency for smokers and non smokers. A couple important takeaways are that the more you exercise the better you will sleep and that non smokers recieve much higher sleep effiency scores than smokers. Smokers who exercise relatively frequently can still have very poor sleep efficiency while non smokers with similar amounts of exercise are guaranteed better sleep. This plot examines two more common lifestyle that affect sleep. </span></span>
+<span id="cb11-272"><a href="#cb11-272"></a></span>
+<span id="cb11-273"><a href="#cb11-273"></a></span>
+<span id="cb11-274"><a href="#cb11-274"></a><span class="fu">## Conclusions / Big Picture</span></span>
+<span id="cb11-275"><a href="#cb11-275"></a></span>
+<span id="cb11-276"><a href="#cb11-276"></a>Across our analyses, stress was the most consistent factor in how people sleep: higher stress went along with shorter sleep (about two fewer hours between the lowest and highest stress groups) and with lower sleep quality (a correlation of about -0.9). Sleep disorders clustered at higher BMIs, and stress barely differed between disorder groups, so these appear to work through different routes. Alcohol was associated with lower sleep efficiency, and exercise with higher sleep efficiency. Together, this suggests that sleep is shaped by several everyday factors at once, with stress management the most promising place to start.</span>
+<span id="cb11-277"><a href="#cb11-277"></a></span>
+<span id="cb11-278"><a href="#cb11-278"></a><span class="fu">## Limitations and Future Work</span></span>
+<span id="cb11-279"><a href="#cb11-279"></a></span>
+<span id="cb11-280"><a href="#cb11-280"></a>**Limitations** Most variables are self-reported and use relative 1-10 scales, which makes them imprecise and hard to compare. Participants were volunteers, so they may not represent the wider population. We also looked at only one or two variables at a time, without accounting for other factors.</span>
+<span id="cb11-281"><a href="#cb11-281"></a></span>
+<span id="cb11-282"><a href="#cb11-282"></a>**Future Work** A regression model including stress, exercise, alcohol, BMI, and smoking together would show which factors still matter once the others are controlled for. Objective data, such as from wearable sleep trackers, and a larger, more diverse sample would also strengthen the findings.</span>
 </code></pre></div><button title="Copy to Clipboard" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
